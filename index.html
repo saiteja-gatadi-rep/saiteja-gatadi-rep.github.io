@@ -4,30 +4,30 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="robots" content="noindex, nofollow">
-<title>Metro Rehab Group (Tenant 44701) — Engineering &amp; Customer Walkthrough | Team 3</title>
+<title>Multi-Clinic Group: What I Checked &amp; What I Found | Team 3</title>
 <style>
   @page {
     size: A4 portrait;
     margin: 8mm 9mm;
   }
   :root {
-    /* Matte Neutral Dark Grey Palette (Zero Navy Tint) */
+    /* Matte Neutral Dark Grey Palette */
     --bg-canvas: #18181b;
     --bg-surface: #222226;
-    --bg-elevated: #2a2a30;
+    --bg-elevated: #2b2b31;
     --bg-terminal: #121214;
-    --border-matte: #383842;
+    --border-matte: #3a3a44;
     --border-subtle: #2e2e36;
     --text-main: #f4f4f6;
     --text-muted: #a1a1aa;
 
-    /* Vibrant High-Contrast Accents */
+    /* Vibrant Accents */
     --vib-cyan: #00e5ff;
     --vib-green: #00e676;
     --vib-coral: #ff4757;
     --vib-amber: #ffb300;
     --vib-purple: #c084fc;
-    --vib-pink: #ff6b81;
+    --vib-orange: #ff7f50;
   }
 
   * {
@@ -45,25 +45,30 @@
     print-color-adjust: exact;
   }
 
-  /* Responsive Sticky Top Navigation (Fits 1 Row on 1200px+ Laptops, Wraps Cleanly Below) */
+  /* Sticky Single-Row Responsive Navbar */
   .topnav {
     position: sticky;
     top: 0;
     z-index: 200;
-    background: rgba(24, 24, 27, 0.94);
+    background: rgba(24, 24, 27, 0.95);
     backdrop-filter: blur(10px);
     border-bottom: 1px solid var(--border-matte);
-    padding: 10px clamp(12px, 2vw, 28px);
+    padding: 9px clamp(12px, 1.8vw, 26px);
     display: flex;
     flex-wrap: wrap;
     gap: 10px;
     align-items: center;
     justify-content: space-between;
   }
+  @media (min-width: 1040px) {
+    .topnav {
+      flex-wrap: nowrap;
+    }
+  }
   .brand {
     display: flex;
     align-items: center;
-    gap: 9px;
+    gap: 8px;
     min-width: 0;
   }
   .brand-dot {
@@ -76,34 +81,13 @@
   }
   .brand-title {
     font-weight: 800;
-    font-size: clamp(13px, 1.1vw, 15px);
+    font-size: clamp(13px, 1.05vw, 14.5px);
     color: #ffffff;
     white-space: nowrap;
   }
-  .brand-sub {
-    font-size: 11px;
-    color: var(--vib-cyan);
-    background: rgba(0, 229, 255, 0.1);
-    border: 1px solid rgba(0, 229, 255, 0.3);
-    padding: 3px 9px;
-    border-radius: 999px;
-    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-    white-space: nowrap;
-  }
-  @media (max-width: 1380px) {
-    .brand-sub {
-      display: none;
-    }
-  }
-  @media (min-width: 980px) {
-    .topnav {
-      flex-wrap: nowrap;
-    }
-  }
-
   .tabs {
     display: flex;
-    gap: 6px;
+    gap: 5px;
     flex-wrap: wrap;
     align-items: center;
   }
@@ -111,11 +95,12 @@
     background: var(--bg-surface);
     color: #d4d4d8;
     border: 1px solid var(--border-matte);
-    padding: 7px 12px;
+    padding: 6px 11px;
     border-radius: 8px;
     cursor: pointer;
-    font-size: clamp(11.5px, 0.95vw, 13px);
+    font-size: clamp(11.5px, 0.9vw, 12.8px);
     font-weight: 600;
+    text-decoration: none;
     transition: all 0.15s ease;
     white-space: nowrap;
   }
@@ -129,46 +114,30 @@
     border-color: var(--vib-cyan);
     color: #09090b;
     font-weight: 800;
-    box-shadow: 0 0 16px rgba(0, 229, 255, 0.35);
-  }
-
-  .actions {
-    display: flex;
-    gap: 8px;
-    align-items: center;
+    box-shadow: 0 0 14px rgba(0, 229, 255, 0.35);
   }
   .action-btn {
-    background: var(--bg-elevated);
-    color: var(--text-main);
-    border: 1px solid var(--border-matte);
-    padding: 7px 12px;
+    background: var(--vib-green);
+    border: 1px solid var(--vib-green);
+    color: #052e16;
+    padding: 6px 12px;
     border-radius: 7px;
     cursor: pointer;
     font-size: 12px;
-    font-weight: 700;
+    font-weight: 800;
     white-space: nowrap;
-    transition: all 0.15s ease;
+    box-shadow: 0 0 12px rgba(0, 230, 118, 0.25);
   }
   .action-btn:hover {
-    background: #36363e;
-    border-color: #52525b;
-  }
-  .action-btn.green {
-    background: var(--vib-green);
-    border-color: var(--vib-green);
-    color: #052e16;
-    box-shadow: 0 0 14px rgba(0, 230, 118, 0.28);
-  }
-  .action-btn.green:hover {
     filter: brightness(1.08);
   }
 
-  /* Fluid Laptop/Desktop Container */
+  /* Fluid Laptop & Desktop Workspace */
   .workspace {
     width: 100%;
     max-width: 1640px;
     margin: 0 auto;
-    padding: clamp(14px, 1.8vw, 26px) clamp(14px, 2.2vw, 32px) 40px;
+    padding: clamp(14px, 1.8vw, 24px) clamp(14px, 2.2vw, 30px) 44px;
   }
   .tab-panel {
     display: none;
@@ -178,13 +147,13 @@
     display: block;
   }
 
-  /* Top Context Strip Inside Each Tab */
+  /* Banners & Grids */
   .banner-strip {
     background: var(--bg-surface);
     border: 1px solid var(--border-matte);
     border-left: 4px solid var(--vib-cyan);
     border-radius: 10px;
-    padding: clamp(12px, 1.3vw, 16px) clamp(14px, 1.6vw, 20px);
+    padding: 13px 18px;
     margin-bottom: 16px;
     display: flex;
     justify-content: space-between;
@@ -192,15 +161,10 @@
     flex-wrap: wrap;
     gap: 12px;
   }
-  .banner-strip > div:first-child {
-    flex: 1 1 420px;
-    min-width: 0;
-  }
   .banner-strip h2 {
     margin: 0 0 4px 0;
     font-size: clamp(15px, 1.25vw, 18px);
     color: #ffffff;
-    letter-spacing: -0.01em;
   }
   .banner-strip p {
     margin: 0;
@@ -208,46 +172,26 @@
     color: var(--text-muted);
     line-height: 1.45;
   }
-  .sim-toggle-group {
-    display: flex;
-    gap: 8px;
-    flex-wrap: wrap;
-    align-items: center;
-  }
-  .sim-btn {
-    padding: 8px 14px;
-    border-radius: 8px;
-    border: 1px solid var(--border-matte);
-    background: var(--bg-elevated);
-    color: var(--text-main);
-    font-size: 12.5px;
-    font-weight: 700;
-    cursor: pointer;
-    transition: all 0.15s ease;
-  }
-  .sim-btn:hover {
-    border-color: #63636e;
-  }
-  .sim-btn.bad.active-mode {
-    background: var(--vib-coral);
-    border-color: var(--vib-coral);
-    color: #ffffff;
-    box-shadow: 0 0 16px rgba(255, 71, 87, 0.4);
-  }
-  .sim-btn.good.active-mode, .sim-btn.good-cta {
-    background: var(--vib-green);
-    border-color: var(--vib-green);
-    color: #052e16;
-    box-shadow: 0 0 16px rgba(0, 230, 118, 0.35);
-  }
 
-  /* Fluid Auto-Fit 2-Column Grid for Laptops & External Monitors */
   .grid-2 {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(min(100%, 460px), 1fr));
-    gap: clamp(14px, 1.5vw, 22px);
-    align-items: stretch;
+    gap: 16px;
+    margin-bottom: 16px;
   }
+  .grid-3 {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 310px), 1fr));
+    gap: 14px;
+    margin-bottom: 16px;
+  }
+  .grid-4 {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
+    gap: 12px;
+    margin-bottom: 16px;
+  }
+
   .panel-card {
     background: var(--bg-surface);
     border: 1px solid var(--border-matte);
@@ -255,10 +199,14 @@
     overflow: hidden;
     display: flex;
     flex-direction: column;
-    box-shadow: 0 8px 24px rgba(0,0,0,0.3);
+    box-shadow: 0 6px 20px rgba(0,0,0,0.28);
+    margin-bottom: 16px;
+  }
+  .grid-2 .panel-card, .grid-3 .panel-card, .grid-4 .panel-card {
+    margin-bottom: 0;
   }
   .panel-head {
-    padding: 12px 16px;
+    padding: 11px 16px;
     background: var(--bg-elevated);
     border-bottom: 1px solid var(--border-matte);
     display: flex;
@@ -266,18 +214,18 @@
     align-items: center;
     flex-wrap: wrap;
     gap: 8px;
-    font-size: clamp(12.5px, 1vw, 14px);
+    font-size: 13.5px;
     font-weight: 700;
     color: #ffffff;
   }
   .panel-body {
-    padding: clamp(12px, 1.4vw, 18px);
-    font-size: clamp(12.5px, 0.95vw, 13.5px);
+    padding: 15px 16px;
+    font-size: 13px;
     line-height: 1.55;
     flex: 1;
   }
 
-  /* Vibrant Pill Badges */
+  /* Vibrant Tags */
   .tag {
     display: inline-block;
     padding: 3px 9px;
@@ -285,7 +233,6 @@
     font-size: 11px;
     font-weight: 800;
     font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-    letter-spacing: 0.02em;
     white-space: nowrap;
   }
   .tag-red { background: rgba(255, 71, 87, 0.18); color: #ff6b81; border: 1px solid rgba(255, 71, 87, 0.5); }
@@ -294,55 +241,29 @@
   .tag-blue { background: rgba(0, 229, 255, 0.15); color: #00e5ff; border: 1px solid rgba(0, 229, 255, 0.45); }
   .tag-purple { background: rgba(192, 132, 252, 0.18); color: #d8b4fe; border: 1px solid rgba(192, 132, 252, 0.45); }
 
-  /* Mock Browser Window in Tab 1 */
-  .mock-browser {
-    background: var(--bg-terminal);
-    border: 1px solid var(--border-matte);
-    border-radius: 10px;
-    padding: 12px;
-    margin-bottom: 14px;
-  }
-  .mock-url {
-    background: var(--bg-surface);
-    border: 1px solid var(--border-subtle);
-    padding: 6px 10px;
-    border-radius: 6px;
-    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-    font-size: 11.5px;
-    color: var(--text-muted);
-    margin-bottom: 12px;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: 6px;
-    overflow-wrap: anywhere;
-  }
+  /* Stat Tiles */
   .kpi-row {
     display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
     gap: 10px;
     margin-bottom: 12px;
   }
-  @media (max-width: 520px) {
-    .kpi-row {
-      grid-template-columns: 1fr;
-    }
-  }
   .kpi-box {
-    background: var(--bg-surface);
+    background: var(--bg-terminal);
     border: 1px solid var(--border-matte);
-    border-radius: 8px;
-    padding: 12px 8px;
+    border-radius: 9px;
+    padding: 12px 10px;
     text-align: center;
   }
   .kpi-num {
-    font-size: clamp(19px, 1.8vw, 26px);
+    font-size: clamp(20px, 1.8vw, 26px);
     font-weight: 800;
     font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
   }
-  .kpi-num.zero-bug { color: var(--vib-coral); text-shadow: 0 0 12px rgba(255,71,87,0.35); }
-  .kpi-num.ok-num { color: var(--vib-green); text-shadow: 0 0 12px rgba(0,230,118,0.3); }
+  .bad-txt { color: var(--vib-coral); }
+  .ok-txt { color: var(--vib-green); }
+  .warn-txt { color: var(--vib-amber); }
+  .cyan-txt { color: var(--vib-cyan); }
   .kpi-lbl {
     font-size: 11px;
     color: var(--text-muted);
@@ -350,80 +271,126 @@
     font-weight: 600;
   }
 
-  .alert-box-red {
-    background: rgba(255, 71, 87, 0.12);
-    border: 1px solid rgba(255, 71, 87, 0.45);
-    color: #ffdde1;
-    padding: 10px 12px;
-    border-radius: 8px;
-    font-size: 12.5px;
+  /* Broken Bridge Cards (#broke) */
+  .bridge-card {
+    background: var(--bg-surface);
+    border: 1px solid var(--border-matte);
+    border-radius: 11px;
+    padding: 14px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
   }
-  .alert-box-green {
-    background: rgba(0, 230, 118, 0.11);
-    border: 1px solid rgba(0, 230, 118, 0.4);
-    color: #d1fae5;
-    padding: 10px 12px;
+  .bridge-Diagram {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 10px;
+    background: var(--bg-terminal);
+    padding: 10px;
     border-radius: 8px;
-    font-size: 12.5px;
+    border: 1px solid var(--border-subtle);
   }
-  .eng-callout {
-    background: rgba(0, 229, 255, 0.08);
+  .bridge-node {
+    background: rgba(0, 229, 255, 0.1);
     border: 1px solid rgba(0, 229, 255, 0.35);
-    border-radius: 8px;
-    padding: 11px 13px;
-    font-size: 12.5px;
-    color: #e0faff;
-    margin-top: 10px;
+    color: #ffffff;
+    font-weight: 700;
+    font-size: 12px;
+    padding: 7px 10px;
+    border-radius: 7px;
+    text-align: center;
+    flex: 1;
   }
-  .eng-callout b {
-    color: var(--vib-cyan);
-  }
-  code {
-    background: rgba(255,255,255,0.09);
-    color: var(--vib-cyan);
-    padding: 1px 5px;
-    border-radius: 4px;
+  .bridge-gap {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    color: var(--vib-coral);
+    font-weight: 800;
+    font-size: 11.5px;
     font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-    font-size: 0.92em;
+    padding: 0 4px;
+    white-space: nowrap;
+  }
+  .bridge-gap span.x {
+    font-size: 16px;
+    line-height: 1;
+    margin-top: 2px;
   }
 
-  /* Wrapping Responsive Terminal / Production Logs in Tab 2 */
-  .terminal {
+  /* 139-Day Segmented Progress Bar */
+  .seg-bar {
+    display: flex;
+    width: 100%;
+    height: 46px;
+    border-radius: 8px;
+    overflow: hidden;
+    border: 1px solid var(--border-matte);
+    margin: 10px 0 8px;
+  }
+  .seg {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    font-size: 11.5px;
+    font-weight: 800;
+    color: #09090b;
+    padding: 0 4px;
+    text-align: center;
+  }
+
+  /* 30-Day Production Log Horizontal Bars */
+  .log-bar-row {
+    display: grid;
+    grid-template-columns: 74px minmax(120px, 1.4fr) 74px minmax(180px, 2fr);
+    gap: 10px;
+    align-items: center;
+    padding: 7px 0;
+    border-bottom: 1px solid var(--border-subtle);
+    font-size: 12.5px;
+  }
+  @media (max-width: 780px) {
+    .log-bar-row {
+      grid-template-columns: 70px 1fr 68px;
+    }
+    .log-bar-note {
+      grid-column: 1 / -1;
+      padding-left: 4px;
+    }
+  }
+  .log-bar-day {
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-weight: 700;
+    color: #ffffff;
+  }
+  .log-bar-track {
     background: var(--bg-terminal);
     border: 1px solid var(--border-matte);
-    border-radius: 8px;
-    padding: 13px 15px;
-    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-    font-size: clamp(11.5px, 0.9vw, 12.5px);
-    line-height: 1.6;
-    color: #e4e4e7;
-    white-space: pre-wrap;
-    overflow-wrap: anywhere;
+    height: 18px;
+    border-radius: 5px;
+    overflow: hidden;
   }
-  .log-ts { color: #71717a; }
-  .log-err { color: var(--vib-coral); font-weight: 800; }
-  .log-warn { color: var(--vib-amber); font-weight: 800; }
-  .log-ok { color: var(--vib-green); font-weight: 800; }
-  .log-info { color: var(--vib-cyan); font-weight: 700; }
-  .log-purple { color: var(--vib-purple); font-weight: 700; }
-  .log-hl {
-    background: rgba(255, 71, 87, 0.14);
-    display: block;
-    padding: 5px 8px;
-    border-left: 3px solid var(--vib-coral);
-    border-radius: 0 5px 5px 0;
-    margin: 5px 0;
+  .bar-fill {
+    height: 100%;
+    border-radius: 4px;
   }
-  .log-hl-fix {
-    background: rgba(0, 230, 118, 0.12);
-    display: block;
-    padding: 5px 8px;
-    border-left: 3px solid var(--vib-green);
-    border-radius: 0 5px 5px 0;
-    margin: 5px 0;
+  .bar-fill.critical { background: linear-gradient(90deg, #ff4757, #ff6b81); }
+  .bar-fill.warn { background: linear-gradient(90deg, #ffb300, #ffd166); }
+  .bar-fill.fixed { background: var(--vib-green); }
+  .log-bar-val {
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-weight: 800;
+    text-align: right;
+  }
+  .log-bar-note {
+    color: var(--text-muted);
+    font-size: 12px;
   }
 
-  /* Responsive Ticket Table in Tab 3 */
+  /* Tables */
   .table-scroll {
     width: 100%;
     overflow-x: auto;
@@ -431,59 +398,74 @@
   table.sys-table {
     width: 100%;
     border-collapse: collapse;
-    font-size: clamp(12px, 0.92vw, 13px);
+    font-size: 12.5px;
   }
   table.sys-table th {
     text-align: left;
-    padding: 11px 12px;
+    padding: 10px 12px;
     background: var(--bg-elevated);
     color: var(--vib-cyan);
     font-size: 11px;
     font-weight: 800;
     text-transform: uppercase;
-    letter-spacing: 0.05em;
+    letter-spacing: 0.04em;
     border-bottom: 1px solid var(--border-matte);
   }
   table.sys-table td {
-    padding: 12px;
+    padding: 10px 12px;
     border-bottom: 1px solid var(--border-subtle);
     vertical-align: top;
     color: var(--text-main);
     line-height: 1.45;
   }
-  table.sys-table tr:hover td {
-    background: rgba(255,255,255,0.02);
-  }
   .mono {
     font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
     font-size: 11.5px;
   }
+  ul.clean-list {
+    margin: 0;
+    padding-left: 18px;
+  }
+  ul.clean-list li {
+    margin-bottom: 6px;
+  }
 
-  /* =====================================================================
-     TAB 4 ON SCREEN: Fluid Matte-Grey Dark Interactive Editor (Responsive!)
-     ===================================================================== */
-  .onepager-controls {
-    background: var(--bg-surface);
-    border: 1px solid var(--border-matte);
-    border-left: 4px solid var(--vib-green);
-    border-radius: 10px;
-    padding: 11px 16px;
-    margin-bottom: 14px;
-    display: flex;
-    justify-content: space-between;
+  /* Swimlane Visual for #broke */
+  .lane-row {
+    display: grid;
+    grid-template-columns: 150px 1fr;
+    gap: 12px;
     align-items: center;
-    flex-wrap: wrap;
-    gap: 10px;
+    padding: 9px 0;
+    border-bottom: 1px solid var(--border-subtle);
     font-size: 12.5px;
   }
+  @media (max-width: 640px) {
+    .lane-row {
+      grid-template-columns: 1fr;
+    }
+  }
+  .lane-name {
+    font-weight: 800;
+    color: #ffffff;
+  }
+  .lane-events {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+  }
+
+  /* Read-Only One-Page Intervention Sheet (Matte Dark on Screen, Clean White on Print) */
   .sheet {
     width: 100%;
     background: var(--bg-surface);
     color: var(--text-main);
-    padding: clamp(16px, 2vw, 26px);
+    padding: clamp(16px, 2vw, 24px);
     border: 1px solid var(--border-matte);
     border-radius: 12px;
-    box-shadow: 0 10px 30px rgba(0,0,0,0.35);
+    box-shadow: 0 8px 26px rgba(0,0,0,0.32);
+    margin-bottom: 18px;
   }
   .header {
     display: flex;
@@ -492,8 +474,8 @@
     flex-wrap: wrap;
     gap: 12px;
     border-bottom: 2px solid var(--border-matte);
-    padding-bottom: 12px;
-    margin-bottom: 14px;
+    padding-bottom: 10px;
+    margin-bottom: 12px;
   }
   .kicker {
     font-size: 11px;
@@ -501,13 +483,12 @@
     letter-spacing: 0.08em;
     text-transform: uppercase;
     color: var(--vib-green);
-    margin-bottom: 4px;
+    margin-bottom: 3px;
   }
   .sheet h1 {
     font-size: clamp(18px, 1.5vw, 22px);
-    margin: 0 0 4px 0;
+    margin: 0 0 3px 0;
     color: #ffffff;
-    line-height: 1.2;
   }
   .sub {
     font-size: 12.5px;
@@ -537,7 +518,7 @@
   }
   table.intervention-table td {
     border: 1px solid var(--border-matte);
-    padding: 10px 13px;
+    padding: 9px 13px;
     vertical-align: top;
     overflow-wrap: anywhere;
   }
@@ -555,19 +536,13 @@
     font-size: 11px;
     color: var(--text-muted);
     margin-top: 3px;
-    line-height: 1.3;
   }
   td.value-cell {
     width: 76%;
     font-size: 13px;
     line-height: 1.5;
     color: var(--text-main);
-    outline: none;
     background: var(--bg-surface);
-  }
-  td.value-cell:focus {
-    background: #282c2a;
-    box-shadow: inset 0 0 0 2px var(--vib-green);
   }
   @media (max-width: 720px) {
     table.intervention-table, table.intervention-table tbody, table.intervention-table tr, table.intervention-table td {
@@ -576,8 +551,8 @@
     }
   }
   .rules-bar {
-    margin-top: 12px;
-    padding: 9px 12px;
+    margin-top: 10px;
+    padding: 8px 12px;
     background: var(--bg-elevated);
     border: 1px solid var(--border-matte);
     border-radius: 8px;
@@ -592,15 +567,13 @@
     color: var(--vib-green);
   }
 
-  /* =====================================================================
-     PRINT MODE: Clean Ink-Friendly Single-Page A4 Facilitator Handout
-     ===================================================================== */
+  /* Print Stylesheet: Prints ONLY the clean 1-Page Facilitator Sheet */
   @media print {
     html, body {
       background: #ffffff !important;
       color: #111827 !important;
     }
-    .topnav, .onepager-controls, #tab-sim, #tab-logs, #tab-tickets {
+    .topnav, #overview, #zeros, #logs, #broke, .no-print {
       display: none !important;
     }
     .workspace {
@@ -608,7 +581,7 @@
       margin: 0 !important;
       max-width: none !important;
     }
-    #tab-plan {
+    #plan {
       display: block !important;
     }
     .sheet {
@@ -620,332 +593,510 @@
       border: none !important;
       box-shadow: none !important;
     }
-    .header {
-      border-bottom: 2px solid #0f172a !important;
-      padding-bottom: 5px !important;
-      margin-bottom: 7px !important;
-    }
-    .kicker { font-size: 9.5px !important; color: #047857 !important; margin-bottom: 2px !important; }
-    .sheet h1 { font-size: 16px !important; color: #0f172a !important; margin-bottom: 2px !important; }
+    .header { border-bottom: 2px solid #0f172a !important; padding-bottom: 5px !important; margin-bottom: 7px !important; }
+    .kicker { font-size: 9.5px !important; color: #047857 !important; }
+    .sheet h1 { font-size: 16px !important; color: #0f172a !important; }
     .sub { font-size: 9.8px !important; color: #475569 !important; }
-    .meta-pills { font-size: 9.2px !important; color: #334155 !important; line-height: 1.3 !important; }
-    .pill { background: #fef3c7 !important; color: #92400e !important; border: 1px solid #fde68a !important; font-size: 8.8px !important; padding: 1px 6px !important; }
-    table.intervention-table td {
-      border: 1px solid #cbd5e1 !important;
-      padding: 5.2px 8px !important;
-    }
+    .meta-pills { font-size: 9.2px !important; color: #334155 !important; }
+    .pill { background: #fef3c7 !important; color: #92400e !important; border: 1px solid #fde68a !important; font-size: 8.8px !important; }
+    table.intervention-table td { border: 1px solid #cbd5e1 !important; padding: 5.2px 8px !important; }
     td.label-cell { background: #f8fafc !important; width: 24% !important; }
     .field-title { font-size: 10.3px !important; color: #0f172a !important; }
     .field-hint { font-size: 8.5px !important; color: #64748b !important; }
     td.value-cell { background: #ffffff !important; color: #1e293b !important; font-size: 9.6px !important; line-height: 1.33 !important; width: 76% !important; }
-    .rules-bar {
-      margin-top: 6px !important;
-      padding: 4.5px 8px !important;
-      background: #f8fafc !important;
-      border: 1px solid #cbd5e1 !important;
-      font-size: 8.3px !important;
-      color: #334155 !important;
-    }
+    .rules-bar { margin-top: 6px !important; padding: 4.5px 8px !important; background: #f8fafc !important; border: 1px solid #cbd5e1 !important; font-size: 8.3px !important; color: #334155 !important; }
     .rules-bar span b { color: #047857 !important; }
   }
 </style>
 </head>
 <body>
 
-<!-- Screen-Share Navigation Header -->
+<!-- Read-Only Sticky Navigation -->
 <div class="topnav">
   <div class="brand">
     <span class="brand-dot"></span>
-    <span class="brand-title">Multi-Clinic Walkthrough (Masked)</span>
-    <span class="brand-sub">tenant_id: 44701 • 447 clinics • Health: 64 Watch</span>
+    <span class="brand-title">Multi-Clinic Group: What I Checked &amp; Found</span>
   </div>
 
   <div class="tabs">
-    <button class="tab-btn active" onclick="switchTab('tab-sim', this)">1. Customer vs Support</button>
-    <button class="tab-btn" onclick="switchTab('tab-logs', this)">2. Prod Logs &amp; Trace</button>
-    <button class="tab-btn" onclick="switchTab('tab-tickets', this)">3. Jira &amp; Salesforce Sync</button>
-    <button class="tab-btn" onclick="switchTab('tab-plan', this)">4. One-Page Plan</button>
+    <a class="tab-btn active" href="#overview" onclick="openSection('overview', event)">1. In Short &amp; Customer</a>
+    <a class="tab-btn" href="#zeros" onclick="openSection('zeros', event)">2. 0 Reviews Bug</a>
+    <a class="tab-btn" href="#logs" onclick="openSection('logs', event)">3. Slow Pages &amp; Prod Logs</a>
+    <a class="tab-btn" href="#broke" onclick="openSection('broke', event)">4. Where Info Got Stuck</a>
+    <a class="tab-btn" href="#plan" onclick="openSection('plan', event)">5. 1-Page Plan &amp; Actions</a>
   </div>
 
-  <div class="actions">
-    <button class="action-btn" onclick="copyShareUrl()" title="Copies a live link with your latest browser text edits">Copy Share Link</button>
-    <button class="action-btn green" onclick="printOnePager()">Export 1-Page PDF</button>
+  <div>
+    <button class="action-btn" onclick="window.print()">Export 1-Page PDF</button>
   </div>
 </div>
 
 <div class="workspace">
 
   <!-- =====================================================================
-       TAB 1: CUSTOMER REALITY VS SUPPORT IMPERSONATION (SIDE BY SIDE)
+       TAB 1: IN SHORT & CUSTOMER (#overview)
        ===================================================================== -->
-  <div id="tab-sim" class="tab-panel active">
+  <section id="overview" class="tab-panel active">
     <div class="banner-strip">
       <div>
-        <h2>Why Diagnosis Fell on the Customer: Real User Session vs Support Impersonation</h2>
-        <p>Only 2 users (Alex (Director of Marketing) &amp; Maya (Partnership Marketing Mgr) = 96% of activity) manage all 447 clinics. Toggle below live on screen share to compare before vs after our fix.</p>
+        <h2>In Short: Both Times We Already Had the Answer—It Got Stuck on the Way</h2>
+        <p>Checked across our Jira tickets, our codebase, and 30 days of production logs for Multi-Clinic Group (447 clinics).</p>
       </div>
-      <div class="sim-toggle-group">
-        <button id="btn-mode-broken" class="sim-btn bad active-mode" onclick="setSimMode('broken')">Before Fix (Aug–Nov Reality)</button>
-        <button id="btn-mode-fixed" class="sim-btn good" onclick="setSimMode('fixed')">After Our Engineer Fix</button>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;">
+        <span class="tag tag-red">Problem 1: 0 Reviews (139d total / 78d PT)</span>
+        <span class="tag tag-amber">Problem 2: Slow Pages (up to 8m 11s in logs)</span>
       </div>
+    </div>
+
+    <div class="kpi-row">
+      <div class="kpi-box"><div class="kpi-num cyan-txt">447</div><div class="kpi-lbl">Clinics (+1 new/week)</div></div>
+      <div class="kpi-box"><div class="kpi-num warn-txt">2 Users</div><div class="kpi-lbl">96% 90d work (87% 6m)</div></div>
+      <div class="kpi-box"><div class="kpi-num bad-txt">-29%</div><div class="kpi-lbl">Discounted ARR Renewal vs Competitor B</div></div>
+      <div class="kpi-box"><div class="kpi-num warn-txt">64</div><div class="kpi-lbl">Health Score (Watch)</div></div>
+      <div class="kpi-box"><div class="kpi-num bad-txt">8m 11s</div><div class="kpi-lbl">Longest Prod Log Wait (Nov 19)</div></div>
+      <div class="kpi-box"><div class="kpi-num ok-txt">20 Days</div><div class="kpi-lbl">Logs Had It Before Any Ticket</div></div>
     </div>
 
     <div class="grid-2">
-      <!-- LEFT: What Alex & Maya actually see -->
       <div class="panel-card">
         <div class="panel-head">
-          <span>Customer Browser — Maya &amp; Alex (8:30 AM Morning Check)</span>
-          <span id="cust-status-tag" class="tag tag-red">REV-5819 &amp; PERF-895 HIT</span>
+          <span>What I Checked &amp; Found (Executive Summary)</span>
+          <span class="tag tag-blue">TICKETS + CODE + PROD LOGS</span>
         </div>
         <div class="panel-body">
-          <div class="mock-browser">
-            <div class="mock-url">
-              <span>app.platform-demo.example/reviews?tenant=44701&amp;group=Hospital Partner</span>
-              <span id="cust-load-badge" style="color:var(--vib-coral);font-weight:800;">Load: 184.2s</span>
-            </div>
-            <div class="kpi-row">
-              <div class="kpi-box">
-                <div id="cust-kpi-1" class="kpi-num zero-bug">0</div>
-                <div class="kpi-lbl">Total Clinic Reviews</div>
-              </div>
-              <div class="kpi-box">
-                <div id="cust-kpi-2" class="kpi-num zero-bug">0.0 ★</div>
-                <div class="kpi-lbl">Hospital Partner Avg</div>
-              </div>
-              <div class="kpi-box">
-                <div id="cust-kpi-3" class="kpi-num zero-bug">6m 12s</div>
-                <div class="kpi-lbl">AI Location Switch</div>
-              </div>
-            </div>
-            <div id="cust-banner-msg" class="alert-box-red">
-              <b>Silent Failure on Screen:</b> API timed out loading 447 clinic permissions + hospital partner filter, returned <code>HTTP 200</code> with empty array. UI shows <b>0 reviews</b> instead of an error—Maya has to refresh 2–3 times before sending Hospital Partner report!
-            </div>
-          </div>
-
-          <div>
-            <b style="color:#ffffff;">What Pendo recorded on their real sessions (6 months):</b>
-            <ul style="margin:8px 0 0 18px;padding:0;color:#d4d4d8;">
-              <li style="margin-bottom:5px;"><b>Alex (Director of Marketing)</b> (Director of Marketing): <b>15,256 events</b> in 90d (54% share) — <i>"can only spend so much time on support issues"</i></li>
-              <li style="margin-bottom:8px;"><b>Maya (Partnership Marketing Mgr)</b> (Brand &amp; Partnership Mgr): <b>8,381 events</b> in 90d (33% share) — filed 18 cases directly</li>
-              <li style="display:flex;flex-wrap:wrap;gap:6px;align-items:center;">
-                <b>Unseen Friction:</b>
-                <span class="tag tag-red">69 rage clicks</span>
-                <span class="tag tag-amber">2,125 dead clicks</span>
-                <span class="tag tag-blue">176 U-turns</span>
-                <span class="tag tag-purple">4 error clicks</span>
-              </li>
-            </ul>
-          </div>
+          <ul class="clean-list">
+            <li><b>Problem 1 (Reviews page showed 0):</b> Another customer reported the exact same bug on <b>June 11</b>—two months before Multi-Clinic Group reported it on <b>Aug 11</b>. Total wait from first report to Oct 28 fix was <b>139 days</b> (<b>78 days</b> for Multi-Clinic Group).</li>
+            <li><b>Code check on Dec 15:</b> Reviews page is fixed, but <b>38 other places in our codebase</b> still use the same location filter step without this fix!</li>
+            <li><b>Problem 2 (Slow pages):</b> August ticket <code>AI-895</code> is Done, but covers <b>only the AI page</b>. Meanwhile, 30-day production logs show Alex &amp; Maya hit <b>60 slow waits (&gt;10s)</b> on Listings across 6 days in Nov–Dec—peaking at <b>8 min 11 sec</b> on Nov 19 and <b>25 long waits in one evening</b> on Dec 2.</li>
+            <li><b>20-day blind spot:</b> Our logs recorded the Listings slowdown on <b>Nov 17</b>, 20 days before our first ticket naming Multi-Clinic Group (<b>Dec 7</b>). Fix went live <b>Dec 10</b> (now <b>1.2s max</b>), and nobody told them!</li>
+          </ul>
         </div>
       </div>
 
-      <!-- RIGHT: What Support sees when impersonating -->
       <div class="panel-card">
         <div class="panel-head">
-          <span>Support Agent Screen — Impersonating Tenant 44701</span>
-          <span class="tag tag-green">LOOKS NORMAL (FALSE GREEN)</span>
+          <span>If I Were the Customer (Role Reversal)</span>
+          <span class="tag tag-amber">CHRIS &amp; NICOLE'S SEAT</span>
         </div>
         <div class="panel-body">
-          <div class="mock-browser">
-            <div class="mock-url">
-              <span>app.platform-demo.example/reviews?impersonate=44701&amp;staff=true</span>
-              <span style="color:var(--vib-green);font-weight:800;">Load: 1.4s</span>
-            </div>
-            <div class="kpi-row">
-              <div class="kpi-box">
-                <div class="kpi-num ok-num">14,820</div>
-                <div class="kpi-lbl">Total Clinic Reviews</div>
-              </div>
-              <div class="kpi-box">
-                <div class="kpi-num ok-num">4.8 ★</div>
-                <div class="kpi-lbl">Hospital Partner Avg</div>
-              </div>
-              <div class="kpi-box">
-                <div class="kpi-num ok-num">1.9s</div>
-                <div class="kpi-lbl">AI Location Switch</div>
-              </div>
-            </div>
-            <div class="alert-box-green">
-              <b>Why Support couldn't reproduce it:</b> Staff impersonation token skips customer SSO/role-hierarchy cache, starts on a single default location instead of sticky 447-clinic filter, and Pendo excludes <code>@staff-demo</code> staff logins.
-            </div>
-          </div>
-
-          <div class="eng-callout">
-            <b>Engineer's View (If I'm debugging this system):</b><br>
-            1. Support replied fast (<b>2.2 hrs median</b>), saw green on impersonation, saw <code>Salesforce Risk: Low</code>, and had zero slow-query traces attached.<br>
-            2. Because backend returned <code>HTTP 200</code> with <code>count: 0</code> on timeout fallback, no 500-error alert ever fired on our dashboards.<br>
-            3. So on Aug 11, TAM Lead TAM had to make Alex &amp; Maya join a 32-min call to open Chrome DevTools, capture <code>.har</code> network logs, and manually turn on enhanced tracing.
-          </div>
+          <p style="margin-top:0;"><b style="color:var(--vib-coral);">What this cost me:</b> Two of us run 447 clinics. Every morning I refreshed 2–3 times just to get hospital numbers for Hospital Partner. I spent a 32-min call recording my browser for your engineers. On Nov 19 I waited over 8 minutes for one page. I stopped reporting every bug because I don't have the time.</p>
+          <p><b style="color:var(--vib-green);">What rebuilds my trust:</b> (1) Tell me about a problem <i>before</i> I tell you. (2) Show me how fast my own pages open now in writing. (3) Give me one clear owner's name I can call.</p>
+          <table class="sys-table" style="margin-top:8px;">
+            <thead><tr><th>If we say this...</th><th>The customer will answer...</th></tr></thead>
+            <tbody>
+              <tr><td>"We replied in 2.2 hours."</td><td>"A fast reply is not a fix. I waited 78 days."</td></tr>
+              <tr><td>"We fixed slowness in October."</td><td>"Then why did I wait 8 minutes on Nov 19 and 2.5 mins on Dec 8?"</td></tr>
+              <tr><td>"You renewed, so you're happy."</td><td>"I renewed at 29% less—and I can leave in 2028."</td></tr>
+              <tr><td>"Send us a browser recording."</td><td>"You have my account. Check your own logs."</td></tr>
+            </tbody>
+          </table>
         </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- =====================================================================
-       TAB 2: PRODUCTION LOGS & NETWORK TRACE (ENGINEER PERSPECTIVE)
-       ===================================================================== -->
-  <div id="tab-logs" class="tab-panel">
-    <div class="banner-strip">
-      <div>
-        <h2>Engineer View: Production Logs &amp; Network Traces Inside Tenant 44701</h2>
-        <p>Exact backend behavior behind all 3 customer failures—click the green button to demo how our auto-trace hook catches it without asking Alex for browser logs.</p>
-      </div>
-      <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
-        <button class="sim-btn good-cta" onclick="runLiveTraceDemo()">&#9654; Simulate Bug &amp; Auto-Attach Trace</button>
-        <span class="tag tag-blue">tenant_id=44701</span>
-        <span class="tag tag-amber">clinics=447</span>
-      </div>
-    </div>
-
-    <div id="live-trace-box" style="display:none;margin-bottom:16px;" class="panel-card">
-      <div class="panel-head" style="border-bottom-color:rgba(0,230,118,0.4);">
-        <span style="color:var(--vib-green);">Live Engineer Demo — Auto-Trace Hook Firing on Tenant 44701 (Zero Customer Effort)</span>
-        <span class="tag tag-green">PUSHED TO SALESFORCE AUTOMATICALLY</span>
-      </div>
-      <div class="panel-body">
-        <div class="terminal" id="live-trace-output"></div>
-      </div>
-    </div>
-
-    <!-- LOG 1: REV-5819 Zero Reviews Bug -->
-    <div class="panel-card" style="margin-bottom:16px;">
-      <div class="panel-head">
-        <span>1. Reviews Tab Loading All Zeros Every Morning — Case CS-95671 / Jira REV-5819 (78 Days to Fix)</span>
-        <span class="tag tag-red">SILENT HTTP 200 ZERO-DATA BUG</span>
-      </div>
-      <div class="panel-body">
-        <div class="terminal"><span class="log-ts">2026-08-11T08:31:04.112Z</span> <span class="log-info">[api-gw]</span> GET /api/v2/reviews/rollup?tenantId=44701&amp;locationScope=ALL_447&amp;partnerTag=Hospital Partner user=partner.mgr@clinic-group.example
-<span class="log-ts">2026-08-11T08:31:19.108Z</span> <span class="log-warn">[perm-hydrator]</span> WARN role_hierarchy_join slow: resolved 447 clinic ACLs + partner groups in 14,890ms (cold user cache)
-<span class="log-hl"><span class="log-ts">2026-08-11T08:31:19.115Z</span> <span class="log-err">[reviews-agg-svc]</span> TIMEOUT waiting for ES shard agg (budget=15000ms). Returning fallback payload: {"status":200,"totalReviews":0,"clinics":0,"partial":true}</span><span class="log-ts">2026-08-11T08:31:19.140Z</span> <span class="log-purple">[http-out]</span> status=200 bytes=142 duration_ms=15028 trace_id=none (enhanced_tracing=OFF)
-<span class="log-hl-fix"><span class="log-ok">[ENGINEER FIX]</span> (a) Stop masking backend agg timeouts as HTTP 200 with 0 reviews; return cached snapshot or explicit retry banner. (b) Auto-attach trace_id to Salesforce whenever tenant with 100+ clinics receives totalReviews=0!</span></div>
-      </div>
-    </div>
-
-    <!-- LOG 2: PERF-895 2-3m & 6+m Latency -->
-    <div class="panel-card" style="margin-bottom:16px;">
-      <div class="panel-head">
-        <span>2. Platform Latency (2–3m) &amp; AI Location Presence Hang (6+ mins) — Cases CS-94981 &amp; CS-95407 / Jira PLAT-2542 &rarr; PERF-895</span>
-        <span class="tag tag-amber">N+1 447-CLINIC QUERY</span>
-      </div>
-      <div class="panel-body">
-        <div class="terminal"><span class="log-ts">2026-08-10T14:12:09.004Z</span> <span class="log-info">[ai-presence-svc]</span> POST /api/v1/ai-insights/location-switch tenantId=44701 user=marketing.dir@clinic-group.example
-<span class="log-ts">2026-08-10T14:14:48.550Z</span> <span class="log-warn">[db-pool]</span> Unbatched per-clinic competitor + AI citation scan running sequentially across 447 clinics (447 x ~820ms)
-<span class="log-hl"><span class="log-ts">2026-08-10T14:18:21.339Z</span> <span class="log-err">[ai-presence-svc]</span> SLOW_REQUEST duration_ms=372335 (6m 12.3s) tenantId=44701 — UI hung; Pendo logged 9 rage_clicks, 3 u_turns</span><span class="log-hl-fix"><span class="log-ok">[ENGINEER FIX]</span> Pre-compute location presence snapshots in background worker + auto-sample backend trace whenever duration_ms &gt; 10,000ms for 100+ clinic tenants, pushing trace_id directly to Salesforce.</span></div>
-      </div>
-    </div>
-
-    <!-- LOG 3: Silent Review Request Volume Drop -->
-    <div class="panel-card">
-      <div class="panel-head">
-        <span>3. Silent Patient Review Request Drop (LegacySync &rarr; NativeSync Risk) — Cases CS-47153 (Dec '25) &amp; CS-10067 (Sep '26)</span>
-        <span class="tag tag-red">SILENT DROP + AUTO-CLOSED ESCALATION</span>
-      </div>
-      <div class="panel-body">
-        <div class="terminal"><span class="log-ts">2026-09-01T06:00:00.000Z</span> <span class="log-info">[diliko-ingest-cron]</span> tenantId=44701 clinic_group="Regional Partner Hospital" appointments_ingested=14 (7d_avg=418/day, drop=-96.6%)
-<span class="log-hl"><span class="log-ts">2026-09-01T06:00:01.020Z</span> <span class="log-warn">[alert-engine]</span> No volume-drop monitor on LegacySync feed. 0 internal alerts sent. Customer noticed manually and escalated to leadership (Case CS-10067).</span><span class="log-hl"><span class="log-ts">2026-09-16T00:00:05.000Z</span> <span class="log-err">[sfdc-autoclose-job]</span> Case CS-10067 (Leadership Escalation) marked CLOSED automatically by inactivity rule!</span><span class="log-hl-fix"><span class="log-ok">[ENGINEER FIX]</span> Add 24h rolling drop check (&gt;25% dip vs 7d average) across LegacySync &amp; NativeSync migration + disable auto-close bot on all Escalated cases and Watch accounts.</span></div>
-      </div>
-    </div>
-  </div>
-
-  <!-- =====================================================================
-       TAB 3: JIRA <-> SALESFORCE & ACCOUNT OWNERSHIP INSPECTOR
-       ===================================================================== -->
-  <div id="tab-tickets" class="tab-panel">
-    <div class="banner-strip">
-      <div>
-        <h2>System-of-Record Breakdown: Jira Tickets, Salesforce Cases &amp; Departed CSM</h2>
-        <p>Every team's own dashboard looked green while handoffs broke in 4 places. Click the green button to demo our Wednesday check catching them.</p>
-      </div>
-      <div>
-        <button id="btn-reconcile" class="sim-btn good-cta" onclick="toggleReconcile()">&#9654; Run Wednesday Auto-Check &amp; Reconcile</button>
       </div>
     </div>
 
     <div class="panel-card">
       <div class="panel-head">
-        <span>Cross-System Ticket &amp; Handoff Audit — SFDC Account <code>001XXXXXXXXXXXX</code> (Tenant <code>44701</code>)</span>
-        <span id="audit-badge" class="tag tag-red">4 BROKEN HANDOFFS DETECTED</span>
+        <span>Say These Numbers Carefully (Fact-Checked Precision)</span>
+        <span class="tag tag-purple">DATA ACCURACY CHECK</span>
       </div>
       <div class="table-scroll">
         <table class="sys-table">
-          <thead>
-            <tr>
-              <th style="width:17%;">SFDC Case / Opened</th>
-              <th style="width:23%;">Customer Issue</th>
-              <th style="width:19%;">Linked Jira &amp; Real Status</th>
-              <th style="width:18%;">Salesforce Today</th>
-              <th style="width:23%;">Where Handoff Broke</th>
-            </tr>
-          </thead>
+          <thead><tr><th>What people casually say</th><th>What is strictly accurate</th></tr></thead>
           <tbody>
-            <tr>
-              <td class="mono"><b>CS-94981</b> &amp; <b>CS-95407</b><br><span style="color:var(--text-muted);">Aug 10, 2026 (119d ago)</span></td>
-              <td>2–3 min platform loads; 6+ min hang in AI Location Presence (escalated to CTO)</td>
-              <td><span class="mono">PLAT-2542 &rarr; <b>PERF-895</b></span><br><span class="tag tag-green" style="margin-top:4px;">JIRA: DONE</span></td>
-              <td id="sfdc-cell-1"><span class="tag tag-amber">SFDC: OPEN (119d)</span><br><span class="mono" style="color:var(--vib-coral);">Jira_Status: "IN DEV"</span><br>Written confirm: <b>None</b></td>
-              <td id="break-cell-1">Moving Jira project (<code>IE</code> &rarr; <code>AEI</code>) broke webhook sync. Eng thinks Done; Support sees IN DEV; Alex (Director of Marketing) never informed!</td>
-            </tr>
-            <tr>
-              <td class="mono"><b>CS-95671</b><br><span style="color:var(--text-muted);">Aug 11, 2026</span></td>
-              <td>Reviews tab loads all zeros every morning till refreshed 2–3x (Hospital Partner reports)</td>
-              <td><span class="mono"><b>REV-5819</b></span> (shared tenant bug)<br><span class="tag tag-purple" style="margin-top:4px;">FIXED IN 78 DAYS</span></td>
-              <td><span class="tag tag-blue">Closed after 78d</span><br><span style="color:var(--text-muted);">(vs 1.1d normal median)</span></td>
-              <td>Support impersonation couldn't repro; customer had to sit on Aug 11 call and capture browser network logs for us.</td>
-            </tr>
-            <tr>
-              <td class="mono"><b>CS-47153</b> (Dec '25)<br><b>CS-10067</b> (Sep '26)</td>
-              <td>Patient review request volume dropping silently (Regional Partner Hospital)</td>
-              <td><span class="mono"><b>INT-101523</b></span><br>LegacySync &rarr; NativeSync pending</td>
-              <td id="sfdc-cell-3"><span class="tag tag-red">CS-10067 AUTO-CLOSED</span><br>Cutover still pending</td>
-              <td id="break-cell-3">Customer caught drop before us both times; Sep 2026 <b>leadership escalation got auto-closed</b>!</td>
-            </tr>
-            <tr>
-              <td class="mono"><b>CS-89475</b> + 21 cases<br><span style="color:var(--text-muted);">Jul 14, 2026</span></td>
-              <td>2nd Google listing suspension + Apple Maps stripping clinic names + slow Yelp rollout</td>
-              <td>22 of 57 cases in Listings + 28 Managed Service tasks</td>
-              <td><span class="mono">447 contracted,<br><b style="color:var(--vib-amber);">&ndash; in tenant</b></span></td>
-              <td>Adds ~1 new clinic/week + wants 45–60d true-ups, handled as scattered tickets with blank in-tenant count.</td>
-            </tr>
-            <tr>
-              <td class="mono"><b>CSM Ownership</b><br><span style="color:var(--text-muted);">Nov 5 &ndash; Dec 7, 2026</span></td>
-              <td>Former CSM filed <b>25 of 57 cases</b> &amp; ran biweekly calls, then left company</td>
-              <td>New Healthcare CSM introduced in Nov (only in CS Director's private notes)</td>
-              <td id="sfdc-cell-5"><span class="tag tag-red">CSM: Former CSM (Left)</span><br><span class="tag tag-green" style="margin-top:4px;">SFDC Risk: Low</span></td>
-              <td id="break-cell-5">32+ days after Former CSM left, Salesforce still shows Former CSM as CSM &amp; Risk "Low" despite 29% price cut &amp; CGO Chief Growth Officer never on a call.</td>
-            </tr>
+            <tr><td>"Two people do 96% of activity."</td><td>True for the <b>last 90 days</b>. Over 6 months, Alex (54%) + Maya (33%) = <b>87%</b>.</td></tr>
+            <tr><td>"Fixing 0 reviews took 78 days."</td><td><b>78 days</b> for Multi-Clinic Group (Aug 11–Oct 28), <b>139 days</b> from first customer report (Jun 11–Oct 28).</td></tr>
+            <tr><td>"Slow-page case is open 119 days."</td><td>119 days as of <b>Dec 7</b> pull. By Dec 15, if still open, it is <b>127 days</b>.</td></tr>
+            <tr><td>"CSM opened half the cases."</td><td>Former CSM opened <b>25 of 57 cases = 44%</b> (Maya opened 18).</td></tr>
+            <tr><td>"Latency is fixed (AI-895)."</td><td><code>AI-895</code> only fixed the <b>AI page</b> (Oct 1). Listings slowness was fixed separately on <b>Dec 10</b> (<code>LST-8406</code>).</td></tr>
+            <tr><td>"They dropped 1 product (Page 1)."</td><td>Page 5 explicitly says <b>no products were dropped</b> (repackaged into HLS bundle). Better not to claim a product drop.</td></tr>
+            <tr><td>"First reply is 2.2 hours."</td><td>Measured on <b>49 of the 57</b> cases.</td></tr>
           </tbody>
         </table>
       </div>
     </div>
-  </div>
+  </section>
 
   <!-- =====================================================================
-       TAB 4: RESPONSIVE MATTE-DARK ONE-PAGE PLAN (PRINTS AS CLEAN WHITE A4)
+       TAB 2: PROBLEM 1 — 0 REVIEWS BUG (#zeros)
        ===================================================================== -->
-  <div id="tab-plan" class="tab-panel">
-    <div class="onepager-controls">
+  <section id="zeros" class="tab-panel">
+    <div class="banner-strip">
       <div>
-        <b style="color:var(--vib-green);">Live Editable Plan:</b> Click any row below to edit wording live on screen share. Prints cleanly as a 1-page white PDF.
+        <h2>Problem 1: Why the Reviews Page Showed 0 — Ticket REV-5819 &amp; FILT-4113</h2>
+        <p>First reported by another customer on June 11; reported by Multi-Clinic Group on Aug 11; live fix shipped Oct 28 (139 days total).</p>
       </div>
-      <div style="display:flex;gap:6px;flex-wrap:wrap;">
-        <button class="action-btn" onclick="loadPreset('recommended_hybrid')">Full Fix (Recommended)</button>
-        <button class="action-btn" onclick="loadPreset('variant_a_diagnostic')">Auto-Logs Focus</button>
-        <button class="action-btn" onclick="loadPreset('variant_b_closed_loop')">Handoff Focus</button>
-        <button class="action-btn" onclick="resetSaved()">Reset Edits</button>
+      <span class="tag tag-red">38 OTHER FILES STILL UNTESTED</span>
+    </div>
+
+    <div class="panel-card">
+      <div class="panel-head">
+        <span>Where the 139 Days Went (June 11 &rarr; October 28)</span>
+        <span class="tag tag-amber">49 DAYS STUCK BETWEEN TWO TEAMS</span>
+      </div>
+      <div class="panel-body">
+        <div class="seg-bar">
+          <div class="seg" style="width:19.4%;background:#38bdf8;">27d (Jun 11)<br><span style="font-weight:600;font-size:10px;">Trying to repro</span></div>
+          <div class="seg" style="width:35.3%;background:#ff4757;color:#fff;">49d (Jul 8 &rarr; Aug 26)<br><span style="font-weight:600;font-size:10px;">Waiting between Reviews &amp; Core!</span></div>
+          <div class="seg" style="width:10.1%;background:#ffb300;">14d<br><span style="font-weight:600;font-size:10px;">Cause</span></div>
+          <div class="seg" style="width:35.2%;background:#00e676;">49d (Sep 9 &rarr; Oct 28)<br><span style="font-weight:600;font-size:10px;">Fix &amp; release live</span></div>
+        </div>
+        <div style="font-size:12.5px;color:var(--text-muted);margin-top:6px;">
+          • <b>8 times in 76 days</b> the ticket says "could not reproduce" because Support's fresh login worked fine and HTTP showed no error.<br>
+          • <b>The answer was already in a June 25 browser recording</b>—nobody read the root cause out of it until <b>Sep 9 (76 days later)</b>!
+        </div>
       </div>
     </div>
 
+    <div class="grid-2">
+      <div class="panel-card">
+        <div class="panel-head">
+          <span>Root Cause in Code: The Empty Location Filter <code>[]</code> Trap</span>
+          <span class="tag tag-blue">REV-5819 / FILT-4113</span>
+        </div>
+        <div class="panel-body">
+          <p style="margin-top:0;">When a user selects <b>All Locations</b>, the location filter box can send an <b>empty list <code>[]</code></b>:</p>
+          <div style="background:var(--bg-terminal);border:1px solid var(--border-matte);border-radius:8px;padding:12px;margin-bottom:10px;">
+            <div style="margin-bottom:8px;padding:8px;border-left:3px solid var(--vib-green);background:rgba(0,230,118,0.1);">
+              <b style="color:var(--vib-green);">One part of our system:</b> Reads empty list <code>[]</code> as <b>ALL locations</b> &rarr; returns <b>573 reviews</b> (correct).
+            </div>
+            <div style="padding:8px;border-left:3px solid var(--vib-coral);background:rgba(255,71,87,0.12);">
+              <b style="color:var(--vib-coral);">The Reviews page:</b> Read empty list <code>[]</code> as <b>NO locations</b> &rarr; showed <b>0 reviews</b> (with HTTP 200, zero error!).
+            </div>
+          </div>
+          <p style="margin:0;color:var(--text-muted);font-size:12.5px;">Refreshing 2–3 times re-hydrated the filter state, which is why Maya saw <code>0</code> first thing every morning before hospital reports.</p>
+        </div>
+      </div>
+
+      <div class="panel-card">
+        <div class="panel-head">
+          <span>Codebase Check (Dec 15): Is It Fully Fixed Everywhere?</span>
+          <span class="tag tag-red">1 FIXED vs 38 UNCHECKED</span>
+        </div>
+        <div class="panel-body">
+          <div class="kpi-row">
+            <div class="kpi-box"><div class="kpi-num ok-txt">1</div><div class="kpi-lbl">Reviews Page Fixed (Oct 28)</div></div>
+            <div class="kpi-box"><div class="kpi-num bad-txt">38</div><div class="kpi-lbl">Other Code Places Without Fix</div></div>
+          </div>
+          <ul class="clean-list">
+            <li>Searching our codebase on Dec 15 shows <b>38 other files</b> still use that shared filter step without the empty-list fix.</li>
+            <li><code>REV-5819</code> notes that other modules like <b>Surveys</b> can hit the exact same <code>0</code> count if the location filter clears.</li>
+            <li>In our own <b>Actions team</b>, <code>FILT-4827</code> (Actions location filter) had code changed on Oct 21, yet the Jira ticket is still sitting in <code>To-do</code>!</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       TAB 3: PROBLEM 2 — SLOW PAGES & PROD LOGS (#logs)
+       ===================================================================== -->
+  <section id="logs" class="tab-panel">
+    <div class="banner-strip">
+      <div>
+        <h2>Problem 2: Slow Pages — 30 Days of Real Production Logs (Nov 15 – Dec 14)</h2>
+        <p>August ticket AI-895 only fixed the AI page. In Nov–Dec, Alex &amp; Maya hit 60 waits &gt;10s (29 over 1 min) on the Listings page!</p>
+      </div>
+      <span class="tag tag-green">LST-8406 FIXED DEC 10 &rarr; NOW 1.2s MAX</span>
+    </div>
+
+    <div class="panel-card">
+      <div class="panel-head">
+        <span>Longest Wait Per Slow Day on Customer's Listings Page (Production Logs)</span>
+        <span class="tag tag-amber">60 LONG WAITS (&gt;10s) • 29 OVER 1 MIN</span>
+      </div>
+      <div class="panel-body">
+        
+        <div class="log-bar-row" title="6 waits &gt;10s (3 &gt;1m) — First sign in logs!">
+          <div class="log-bar-day">Nov 17</div>
+          <div class="log-bar-track">
+            <div class="bar-fill critical" style="width:52%;"></div>
+          </div>
+          <div class="log-bar-val bad-txt">4m 21s</div>
+          <div class="log-bar-note">6 waits &gt;10s (3 &gt;1m) — First sign in logs!</div>
+        </div>
+        <div class="log-bar-row" title="6 waits &gt;10s (5 &gt;1m) + 5m timeout error — Longest wait!">
+          <div class="log-bar-day">Nov 19</div>
+          <div class="log-bar-track">
+            <div class="bar-fill critical" style="width:98%;"></div>
+          </div>
+          <div class="log-bar-val bad-txt">8m 11s</div>
+          <div class="log-bar-note">6 waits &gt;10s (5 &gt;1m) + 5m timeout error — Longest wait!</div>
+        </div>
+        <div class="log-bar-row" title="2 waits &gt;10s">
+          <div class="log-bar-day">Dec 1</div>
+          <div class="log-bar-track">
+            <div class="bar-fill warn" style="width:8%;"></div>
+          </div>
+          <div class="log-bar-val bad-txt">42s</div>
+          <div class="log-bar-note">2 waits &gt;10s</div>
+        </div>
+        <div class="log-bar-row" title="25 waits in one evening! (13 &gt;1m) + 5m timeout error">
+          <div class="log-bar-day">Dec 2</div>
+          <div class="log-bar-track">
+            <div class="bar-fill critical" style="width:63%;"></div>
+          </div>
+          <div class="log-bar-val bad-txt">5m 14s</div>
+          <div class="log-bar-note">25 waits in one evening! (13 &gt;1m) + 5m timeout error</div>
+        </div>
+        <div class="log-bar-row" title="1 wait — First ticket naming Multi-Clinic Group (20d after Nov 17)">
+          <div class="log-bar-day">Dec 7</div>
+          <div class="log-bar-track">
+            <div class="bar-fill warn" style="width:6%;"></div>
+          </div>
+          <div class="log-bar-val bad-txt">28s</div>
+          <div class="log-bar-note">1 wait — First ticket naming Multi-Clinic Group (20d after Nov 17)</div>
+        </div>
+        <div class="log-bar-row" title="20 waits &gt;10s (8 &gt;1m) + Reviews hit 99s">
+          <div class="log-bar-day">Dec 8</div>
+          <div class="log-bar-track">
+            <div class="bar-fill warn" style="width:31%;"></div>
+          </div>
+          <div class="log-bar-val bad-txt">2m 33s</div>
+          <div class="log-bar-note">20 waits &gt;10s (8 &gt;1m) + Reviews hit 99s</div>
+        </div>
+        <div class="log-bar-row" title="LST-8406 Fix Live! Slowest of 29 calls = 1.2 sec">
+          <div class="log-bar-day">Dec 10+</div>
+          <div class="log-bar-track">
+            <div class="bar-fill fixed" style="width:4%;"></div>
+          </div>
+          <div class="log-bar-val ok-txt">1.2s</div>
+          <div class="log-bar-note">LST-8406 Fix Live! Slowest of 29 calls = 1.2 sec</div>
+        </div>
+        <div style="margin-top:10px;font-size:12px;color:var(--text-muted);">
+          • Two page loads ended in hard errors after 5 minutes (one on Nov 19, one on Dec 2). Verified on Alex &amp; Maya's real logins (not internal staff).<br>
+          • <b>20-day gap:</b> Logs showed the issue on <b>Nov 17</b>; another customer reported it Nov 27 (<code>LST-8373</code>); first ticket naming Multi-Clinic Group came <b>Dec 7</b>.
+        </div>
+      </div>
+    </div>
+
+    <div class="grid-2">
+      <div class="panel-card">
+        <div class="panel-head">
+          <span>Why Was Listings Taking Up to 8 Minutes? (Jira LST-8406)</span>
+          <span class="tag tag-red">ALL 80 CALLER SPOTS BLOCKED</span>
+        </div>
+        <div class="panel-body">
+          <div class="kpi-row">
+            <div class="kpi-box"><div class="kpi-num cyan-txt">80</div><div class="kpi-lbl">Max Concurrent Caller Spots</div></div>
+            <div class="kpi-box"><div class="kpi-num bad-txt">98%</div><div class="kpi-lbl">Calls From Background Jobs</div></div>
+            <div class="kpi-box"><div class="kpi-num warn-txt">16%</div><div class="kpi-lbl">Calls From Our Ticket Service!</div></div>
+          </div>
+          <ul class="clean-list">
+            <li>The Listings page pulls data from an internal service capped at <b>80 concurrent callers</b>.</li>
+            <li>Background jobs (no human waiting!) were consuming ~98 of every 100 calls and holding all 80 spots, forcing Alex &amp; Maya to wait in queue up to <b>8 min 11 sec</b>.</li>
+            <li>After the <b>Dec 10</b> fix (<code>LST-8406</code>), the slowest of 29 Listings calls on Multi-Clinic Group took just <b>1.2 seconds</b>—yet nobody informed them!</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="panel-card">
+        <div class="panel-head">
+          <span>What Happened to the August Slowness Cases? (AI-895 &amp; AI-842)</span>
+          <span class="tag tag-amber">JIRA DONE vs SFDC OPEN 119+ DAYS</span>
+        </div>
+        <div class="panel-body">
+          <ul class="clean-list">
+            <li>In August they reported <b>2–3 min</b> page loads and <b>6+ min</b> hangs on the AI Location Presence page (cases <code>CS-94981</code> &amp; <code>CS-95407</code>).</li>
+            <li>Two separate Jira tickets were opened for the same AI page (<code>AI-895</code> and <code>AI-842</code>) and never linked; <code>AI-895</code> waited <b>7 days</b> for a developer.</li>
+            <li><code>AI-895</code> was marked live Oct 1 (~40s in QA), <b>but covers ONLY the AI page</b>—and moved Jira projects on Sep 3 (along with 9 other customer tickets), leaving Salesforce stuck on <code>IN DEV</code> with zero written customer sign-off.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       TAB 4: WHERE THE INFO GOT STUCK (#broke)
+       ===================================================================== -->
+  <section id="broke" class="tab-panel">
+    <div class="banner-strip">
+      <div>
+        <h2>Where the Info Got Stuck: Who Knew What, When &amp; Every Broken Handoff</h2>
+        <p>Every team's local metric looked green while critical signals stalled at 6 handoff bridges.</p>
+      </div>
+      <span class="tag tag-red">6 BROKEN BRIDGES MAPPED</span>
+    </div>
+
+    <!-- 6 Broken Bridges from live.html#broke -->
+    <div class="grid-3">
+      <div class="bridge-card">
+        <div class="bridge-Diagram">
+          <div class="bridge-node">One<br>Customer</div>
+          <div class="bridge-gap">61 days<span class="x">&#10005;</span></div>
+          <div class="bridge-node">Other<br>Customers</div>
+        </div>
+        <div style="font-size:12.5px;color:#d4d4d8;">One customer told us on <b>June 11</b>. We had no step to check who else hit it before Multi-Clinic Group reported it <b>Aug 11</b>.</div>
+      </div>
+
+      <div class="bridge-card">
+        <div class="bridge-Diagram">
+          <div class="bridge-node">Reviews<br>Team</div>
+          <div class="bridge-gap">49 days<span class="x">&#10005;</span></div>
+          <div class="bridge-node">Core<br>Team</div>
+        </div>
+        <div style="font-size:12.5px;color:#d4d4d8;">Filter question (<code>FILT-4113</code>) waited <b>49 days</b> (Jul 8 &rarr; Aug 26) just to get a first reply between teams.</div>
+      </div>
+
+      <div class="bridge-card">
+        <div class="bridge-Diagram">
+          <div class="bridge-node">Browser<br>Recording</div>
+          <div class="bridge-gap">76 days<span class="x">&#10005;</span></div>
+          <div class="bridge-node">Root<br>Cause</div>
+        </div>
+        <div style="font-size:12.5px;color:#d4d4d8;">We had the customer's browser recording on <b>June 25</b>, but only read the answer out of it on <b>Sep 9</b>.</div>
+      </div>
+
+      <div class="bridge-card">
+        <div class="bridge-Diagram">
+          <div class="bridge-node">Our Prod<br>Logs</div>
+          <div class="bridge-gap">20 days<span class="x">&#10005;</span></div>
+          <div class="bridge-node">Our<br>People</div>
+        </div>
+        <div style="font-size:12.5px;color:#d4d4d8;">Slow Listings waits were in our logs on <b>Nov 17</b>. Nothing told anyone to look there until Dec 7.</div>
+      </div>
+
+      <div class="bridge-card">
+        <div class="bridge-Diagram">
+          <div class="bridge-node">Jira<br>(Done)</div>
+          <div class="bridge-gap">Out of sync<span class="x">&#10005;</span></div>
+          <div class="bridge-node">Salesforce<br>(IN DEV)</div>
+        </div>
+        <div style="font-size:12.5px;color:#d4d4d8;">After Sep 3 Jira project move (10 tickets incl. <code>AI-895</code>), Jira says <b>Done</b> while Salesforce stays open <b>119+ days</b>.</div>
+      </div>
+
+      <div class="bridge-card">
+        <div class="bridge-Diagram">
+          <div class="bridge-node">Departed<br>CSM</div>
+          <div class="bridge-gap">Not updated<span class="x">&#10005;</span></div>
+          <div class="bridge-node">Incoming<br>CSM</div>
+        </div>
+        <div style="font-size:12.5px;color:#d4d4d8;">Former CSM left after <b>Nov 5</b> (filed 25 of 57 cases). On <b>Dec 7</b>, Salesforce still listed him instead of Incoming CSM.</div>
+      </div>
+    </div>
+
+    <!-- 5-Lane Swimlane Summary -->
+    <div class="panel-card">
+      <div class="panel-head">
+        <span>5-Lane Handoff Map on the 0-Reviews Bug (June 11 &rarr; October 28 = 139 Days)</span>
+        <span class="tag tag-blue">WHO KNEW WHEN</span>
+      </div>
+      <div class="panel-body">
+        <div class="lane-row">
+          <div class="lane-name" style="color:var(--vib-orange);">Another Customer</div>
+          <div class="lane-events"><span class="tag tag-amber">Jun 11: Reports 0 reviews first</span> &rarr; <span class="tag tag-red">Oct 7: Account paused before fix ships!</span></div>
+        </div>
+        <div class="lane-row">
+          <div class="lane-name" style="color:var(--vib-orange);">Multi-Clinic Group</div>
+          <div class="lane-events"><span class="tag tag-amber">Aug 11: Shows bug live on 32m call</span> &rarr; <span class="tag tag-red">Waits 78 days (until Oct 28)</span></div>
+        </div>
+        <div class="lane-row">
+          <div class="lane-name" style="color:var(--vib-cyan);">Support Team</div>
+          <div class="lane-events"><span class="tag tag-blue">Jun 11: Opens REV-5819</span> &rarr; <span class="tag tag-blue">Jun 25: Attaches browser file</span> &rarr; <span class="tag tag-green">Aug 13: Links Multi-Clinic Group in 2 days</span></div>
+        </div>
+        <div class="lane-row">
+          <div class="lane-name" style="color:var(--vib-cyan);">Reviews Team</div>
+          <div class="lane-events"><span class="tag tag-blue">Jul 8: Asks Core team</span> &rarr; <span class="tag tag-amber">Aug 4: Says "Code complete" early</span> &rarr; <span class="tag tag-green">Oct 28: Puts fix live</span></div>
+        </div>
+        <div class="lane-row" style="border-bottom:0;">
+          <div class="lane-name" style="color:var(--vib-purple);">Core Team (Filter)</div>
+          <div class="lane-events"><span class="tag tag-red">Jul 8 &ndash; Aug 26: 49 days waiting for first reply</span> &rarr; <span class="tag tag-green">Sep 9: Finds empty-filter cause (14d)</span></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Why it looked fine to us + 3 Packet Questions -->
+    <div class="grid-2">
+      <div class="panel-card">
+        <div class="panel-head">
+          <span>Why Each Team Thought Things Were Fine</span>
+          <span class="tag tag-amber">LOCAL GREEN vs CUSTOMER PAIN</span>
+        </div>
+        <div class="table-scroll">
+          <table class="sys-table">
+            <thead><tr><th>It looked fine to us...</th><th>But for the customer...</th></tr></thead>
+            <tbody>
+              <tr><td>First reply in ~2.2 hours.</td><td>Had to record their own browser for us.</td></tr>
+              <tr><td>Median case closes in 1.1 days.</td><td>119-day open case isn't counted in closed median!</td></tr>
+              <tr><td>REV-5819 said "Code complete" Aug 4.</td><td>Fix didn't reach them until Oct 28.</td></tr>
+              <tr><td>QA test on Oct 23 found no issues.</td><td>QA tested on another account, not theirs.</td></tr>
+              <tr><td>Signed for 2 more years in Aug.</td><td>Paid 29% less, evaluated Competitor B, no auto-renew.</td></tr>
+              <tr><td>Relationship score is 86.</td><td>Alex stopped reporting every bug.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="panel-card">
+        <div class="panel-head">
+          <span>Answers to the 3 Packet Questions</span>
+          <span class="tag tag-green">PACKET Q&amp;A</span>
+        </div>
+        <div class="panel-body">
+          <p style="margin-top:0;"><b style="color:var(--vib-cyan);">1. Why did diagnosis depend on the customer?</b><br>
+          The server returned <code>OK, 0 reviews</code> (not an error), and the AI page wrote no logs Support could find (<code>AI-895</code>)—so the only proof lived in the customer's browser.</p>
+          <p><b style="color:var(--vib-cyan);">2. What does Support see when a bug shows for one tenant?</b><br>
+          Support sees a working page because logging in as the customer starts fresh without their saved clicks/filters. Also, it wasn't just one tenant—two customers had it, and we failed to repro <b>8 times in 76 days</b>.</p>
+          <p style="margin-bottom:0;"><b style="color:var(--vib-cyan);">3. Who owns their open cases now?</b><br>
+          On paper: Former CSM (the CSM who left). Incoming CSM joined in Nov, but Salesforce didn't show it on Dec 7. In Jira: nobody, because <code>AI-895</code> is marked Done.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Full 18-Date Master Table -->
+    <div class="panel-card">
+      <div class="panel-head">
+        <span>Complete Chronology: All 18 Dates (June 11 &ndash; December 10, 2026)</span>
+        <span class="tag tag-blue">EVIDENCE TEARDOWN</span>
+      </div>
+      <div class="table-scroll">
+        <table class="sys-table">
+          <thead><tr><th>Date</th><th>What Happened</th><th>Who Knew</th><th>Where It Got Stuck</th></tr></thead>
+          <tbody>
+            <tr><td class='mono' style='color:var(--vib-cyan);font-weight:700;white-space:nowrap;'>Jun 11</td><td>Another customer reports Reviews page showing 0 (REV-5819).</td><td style='color:var(--text-muted);'>Support, Reviews</td><td style='color:#ffdde1;'>No check to see which other customers hit this.</td></tr><tr><td class='mono' style='color:var(--vib-cyan);font-weight:700;white-space:nowrap;'>Jun 25</td><td>Browser recording from first customer added to ticket.</td><td style='color:var(--text-muted);'>Support, Reviews</td><td style='color:#ffdde1;'>The root cause was inside this file—not read until Sep 9 (76 days).</td></tr><tr><td class='mono' style='color:var(--vib-cyan);font-weight:700;white-space:nowrap;'>Jul 8</td><td>Reviews team asks Core team about location filter (FILT-4113).</td><td style='color:var(--text-muted);'>Reviews, Core</td><td style='color:#ffdde1;'>Waited 49 days for first reply (62 days with no developer).</td></tr><tr><td class='mono' style='color:var(--vib-cyan);font-weight:700;white-space:nowrap;'>Jul 30</td><td>Multi-Clinic Group raises platform bugs at Strategic Business Review.</td><td style='color:var(--text-muted);'>CSM, Leadership</td><td style='color:#ffdde1;'>Formal support cases only opened around Aug 10–11.</td></tr><tr><td class='mono' style='color:var(--vib-cyan);font-weight:700;white-space:nowrap;'>Aug 4</td><td>REV-5819 marked &#x27;Code complete&#x27; prematurely.</td><td style='color:var(--text-muted);'>Reviews team</td><td style='color:#ffdde1;'>Actual fix did not reach production until Oct 28.</td></tr><tr><td class='mono' style='color:var(--vib-cyan);font-weight:700;white-space:nowrap;'>Aug 10</td><td>Multi-Clinic Group opens cases CS-94981 &amp; CS-95407 for slow pages.</td><td style='color:var(--text-muted);'>Support, CSM</td><td style='color:#ffdde1;'>Still open in Salesforce on Dec 7 (119d; 127d by Dec 15).</td></tr><tr><td class='mono' style='color:var(--vib-cyan);font-weight:700;white-space:nowrap;'>Aug 11</td><td>Multi-Clinic Group shows 0 reviews live on 32-min call; two AI tickets created (AI-895, AI-842).</td><td style='color:var(--text-muted);'>CSM, TAM, Insights</td><td style='color:#ffdde1;'>Customer had to learn browser recording; AI-895 &amp; AI-842 never linked.</td></tr><tr><td class='mono' style='color:var(--vib-cyan);font-weight:700;white-space:nowrap;'>Aug 13</td><td>Support links Multi-Clinic Group (CS-95671) to June ticket REV-5819.</td><td style='color:var(--text-muted);'>Support, Reviews</td><td style='color:#ffdde1;'>Worked fast—linked in just 2 days.</td></tr><tr><td class='mono' style='color:var(--vib-cyan);font-weight:700;white-space:nowrap;'>Aug 26</td><td>Core team sends first reply on FILT-4113.</td><td style='color:var(--text-muted);'>Core, Reviews</td><td style='color:#ffdde1;'>Once engaged, root cause was found in 14 days.</td></tr><tr><td class='mono' style='color:var(--vib-cyan);font-weight:700;white-space:nowrap;'>Aug 28</td><td>First Eng answer on AI-895 (17d after ticket); Multi-Clinic Group signs 2-yr renewal (-29% price).</td><td style='color:var(--text-muted);'>Insights, Sales</td><td style='color:#ffdde1;'>Waited 7 days just to get a developer assigned.</td></tr><tr><td class='mono' style='color:var(--vib-cyan);font-weight:700;white-space:nowrap;'>Sep 3</td><td>AI-895 + 9 other customer tickets move to a new Jira project.</td><td style='color:var(--text-muted);'>Insights team</td><td style='color:#ffdde1;'>Salesforce stayed frozen on &#x27;IN DEV&#x27;.</td></tr><tr><td class='mono' style='color:var(--vib-cyan);font-weight:700;white-space:nowrap;'>Sep 9</td><td>Root cause found: empty filter [] read as ALL by one service, NONE by Reviews.</td><td style='color:var(--text-muted);'>Core, Reviews</td><td style='color:#ffdde1;'>Took another 49 days (7 weeks) to ship live.</td></tr><tr><td class='mono' style='color:var(--vib-cyan);font-weight:700;white-space:nowrap;'>Oct 1</td><td>AI page fix (AI-895) marked live (~40s in QA).</td><td style='color:var(--text-muted);'>Insights team</td><td style='color:#ffdde1;'>No load time verified on Multi-Clinic Group&#x27; own account; covers AI page only.</td></tr><tr><td class='mono' style='color:var(--vib-cyan);font-weight:700;white-space:nowrap;'>Oct 7</td><td>First customer&#x27;s account marked &#x27;paused&#x27; before fix shipped.</td><td style='color:var(--text-muted);'>Support, Reviews</td><td style='color:#ffdde1;'>Ticket does not record why.</td></tr><tr><td class='mono' style='color:var(--vib-cyan);font-weight:700;white-space:nowrap;'>Oct 23–28</td><td>QA tests REV-5819 on another account (Oct 23); 0-reviews fix goes live Oct 28.</td><td style='color:var(--text-muted);'>QA, Reviews</td><td style='color:#ffdde1;'>No customer confirmation recorded; 38 other files still use old filter step.</td></tr><tr><td class='mono' style='color:var(--vib-cyan);font-weight:700;white-space:nowrap;'>Nov 5</td><td>Former CSM&#x27;s last biweekly call before leaving company.</td><td style='color:var(--text-muted);'>CSM, Sales</td><td style='color:#ffdde1;'>Salesforce still listed old CSM on Dec 7.</td></tr><tr><td class='mono' style='color:var(--vib-cyan);font-weight:700;white-space:nowrap;'>Nov 17–Dec 2</td><td>Prod logs show Listings waits up to 4m 21s (Nov 17), 8m 11s (Nov 19), and 25 waits on Dec 2.</td><td style='color:var(--text-muted);'>Only our logs</td><td style='color:#ffdde1;'>Nothing alerted humans to check logs; Nov 27 another customer reported LST-8373.</td></tr><tr><td class='mono' style='color:var(--vib-cyan);font-weight:700;white-space:nowrap;'>Dec 7–10</td><td>First Listings ticket naming Multi-Clinic Group (Dec 7); 20 waits on Dec 8; LST-8406 fix live Dec 10.</td><td style='color:var(--text-muted);'>Support, Listings</td><td style='color:#ffdde1;'>Listings dropped to 1.2s max, but no note that anyone told Multi-Clinic Group!</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- All Tickets & Cases Reference -->
+    <div class="panel-card">
+      <div class="panel-head">
+        <span>All Jira Tickets &amp; Salesforce Cases Checked</span>
+        <span class="tag tag-purple">SYSTEM AUDIT</span>
+      </div>
+      <div class="table-scroll">
+        <table class="sys-table">
+          <thead><tr><th>Ticket / Case</th><th>What It Covers</th><th>Current Real Status</th></tr></thead>
+          <tbody>
+            <tr><td class="mono"><b>REV-5819</b> / Case <b>CS-95671</b></td><td>Reviews page shows 0 until refreshed</td><td>Live since Oct 28 (139d total / 78d Multi-Clinic Group); 38 other code files still use old filter step.</td></tr>
+            <tr><td class="mono"><b>FILT-4113</b></td><td>Reviews &rarr; Core team question on empty filter</td><td>Waited 49d for first reply (Aug 26); cause found Sep 9.</td></tr>
+            <tr><td class="mono"><b>AI-895</b> &amp; <b>AI-842</b> / Cases <b>CS-94981</b>, <b>CS-95407</b></td><td>Slow AI page (6+ mins) &amp; 2–3m loads</td><td>AI-895 Done Oct 1 (AI page only; AI-842 unlinked); SFDC cases still open IN DEV on Dec 7 (119d).</td></tr>
+            <tr><td class="mono"><b>AI-391..896 (10 moved tickets)</b></td><td>10 customer tickets moved to new Jira project on Sep 3</td><td>Changed status after project move—all 10 need Salesforce sync verification.</td></tr>
+            <tr><td class="mono"><b>LST-8406</b>, <b>LST-8373</b>, <b>LST-7997</b></td><td>Slow Listings page (up to 8m 11s; 80 spots held by bg jobs)</td><td>LST-8373 reported Nov 27 by another customer; LST-8406 fixed Dec 10 (now 1.2s max).</td></tr>
+            <tr><td class="mono"><b>FILT-4827</b></td><td>Location filter on our Actions pages</td><td>Code changed Oct 21, but ticket is still sitting in <code>To-do</code>.</td></tr>
+            <tr><td class="mono">Cases <b>CS-47153</b> &amp; <b>CS-10067</b></td><td>Silent review request drops (Dec '25 &amp; Sep '26)</td><td>Both escalated to leadership; CS-10067 auto-closed by itself!</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       TAB 5: 1-PAGE INTERVENTION PLAN & ALL TEAM SUGGESTIONS (#plan)
+       ===================================================================== -->
+  <section id="plan" class="tab-panel">
+    <!-- Printable Read-Only One-Page Intervention Sheet -->
     <div class="sheet">
       <div class="header">
         <div>
-          <div class="kicker" contenteditable="true">UC01: Customer Issues and Repeat Friction • TEAM 3 INTERVENTION</div>
-          <h1 contenteditable="true">Team 3 — Day 1 - One Page Plan</h1>
-          <p class="sub" contenteditable="true">Metro Rehab Group (Tenant 44701 | 447 Clinics | Health 64 Watch | 29% Discounted ARR)</p>
+          <div class="kicker">UC01: Customer Issues and Repeat Friction • Team 3 (Tuesday, Dec 15, 2026)</div>
+          <h1>We Find It Before the Customer Tells Us</h1>
+          <p class="sub">Multi-Clinic Group (447 Clinics | Health 64 Watch | 29% Lower ARR, -29% Renewal)</p>
         </div>
         <div class="meta-pills">
           <div><span class="pill">Health 64 • Watch</span></div>
           <div>Renewal: <b>Sep 30, 2028</b> (No Auto-Renew)</div>
-          <div>Top 2 Users = <b>96%</b> Activity</div>
+          <div>Top 2 Users = <b>96%</b> (90d)</div>
         </div>
       </div>
 
@@ -954,59 +1105,59 @@
           
         <tr>
           <td class="label-cell">
-            <div class="field-title">1. Problem</div>
-            <div class="field-hint">One sentence, with one number from packet</div>
+            <div class="field-title">1. The Problem</div>
+            <div class="field-hint">One sentence, with number from packet</div>
           </td>
-          <td class="value-cell" contenteditable="true" data-field="F1_problem">Only 2 people manage all 447 Metro Rehab Group clinics on our platform (96% of activity), but when pages hung or showed zeros, customer itself had to capture browser logs for us and their latency case is still open after 119 days even though Eng marked it Done.</td>
+          <td class="value-cell">Multi-Clinic Group waited 78 days (139 days from first customer report) for a fix to a reviews page that showed 0 reviews, waited over 8 minutes on slow pages in November, and had to record their own browser for us to find the reason.</td>
         </tr>
         <tr>
           <td class="label-cell">
-            <div class="field-title">2. The Intervention</div>
-            <div class="field-hint">Process, diagnostic, readiness gate or code</div>
+            <div class="field-title">2. What We Will Do</div>
+            <div class="field-hint">Diagnostic + closed-loop process</div>
           </td>
-          <td class="value-cell" contenteditable="true" data-field="F2_intervention">Diagnostic + Process + Gate (3 simple steps so customer doesn&#x27;t have to chase us):<br>1. Auto-capture error logs on our side (Code): For big accounts (100+ clinics), whenever page load crosses 10s, Reviews tab returns 0 count, or daily review requests drop by 25%+, system auto-attaches error trace to Salesforce so we never ask customer for browser logs.<br>2. Sync moved Jira tickets + written confirmation (Process): Keep Jira-Salesforce sync working even if ticket moves projects (PLAT-2542 to PERF-895). Once Jira is Done, Support must confirm fix in writing with customer before closing case. Stop auto-closing escalated cases.<br>3. 48-hr CSM handoff rule (Gate): When a CSM leaves company, Salesforce auto-assigns their open cases and Watch accounts to backup CSM within 48 hours.</td>
+          <td class="value-cell">Diagnostic + Closed-Loop Process (our system checks its own pages and alerts us first):<br>- Alert 1 (Slow Page): Any page takes more than 20 seconds to open (tested on real logs: 20s gives 5 real alerts vs 18 noisy ones at 10s).<br>- Alert 2 (Zero Reviews): Reviews page returns 0 reviews for an account that actually has reviews.<br>- Quiet &amp; Owned: Max 1 alert per account and page per day -&gt; 1 named owner tells the customer first -&gt; case closes ONLY when the customer confirms it works.</td>
         </tr>
         <tr>
           <td class="label-cell">
-            <div class="field-title">3. Owner &amp; Trade-Off</div>
-            <div class="field-hint">Who does it, and what they stop doing to make room</div>
+            <div class="field-title">3. Who Does It &amp; Stops</div>
+            <div class="field-hint">Zero new hires, zero overtime</div>
           </td>
-          <td class="value-cell" contenteditable="true" data-field="F3_who_and_stop">Who does it: Triage Eng sets up auto-error log; Salesforce Admin fixes Jira sync and CSM handoff rule; Support Lead &amp; New Healthcare CSM (new CSM) send written fix confirmation to customer.<br>What they stop doing (no new hires, no overtime): Support &amp; TAMs stop doing 30-min calls teaching customers how to pull network logs and stop wasting time trying to repro via impersonation; CSMs stop manually raising status tickets for customer (Former CSM raised 25 of 57 cases); Eng stops getting pulled into repeat leadership escalations (10 escalations on this account).</td>
+          <td class="value-cell">- Engineer: Sets up Alert 1 &amp; Alert 2. Stops trying again and again to reproduce tenant bugs manually (8 failed tries in 76 days on REV-5819).<br>- Support Lead: Reviews morning alerts &amp; assigns 1 owner. Stops asking customers to record browser HAR files.<br>- Account Owner / CSM (Incoming CSM): Tells the customer first &amp; confirms fix. Stops spending every biweekly call collecting a backlog of broken pages.</td>
         </tr>
         <tr>
           <td class="label-cell">
-            <div class="field-title">4. Primary Metric</div>
-            <div class="field-hint">With today&#x27;s baseline from the packet</div>
+            <div class="field-title">4. Number We Watch</div>
+            <div class="field-hint">Primary metric + today&#x27;s baseline</div>
           </td>
-          <td class="value-cell" contenteditable="true" data-field="F4_primary_metric">Days taken from ticket open till customer gets written confirmation that fix is working (for slow load and wrong data bugs).<br>- Today&#x27;s baseline: 78 to 119+ days (REV-5819 took 78 days; latency cases CS-94981 &amp; CS-95407 are still open at 119 days with 0 confirmation to customer).<br>- 4-week target: Written confirmation to customer within 5 working days of Eng fix, and 0 customers asked for browser logs.</td>
+          <td class="value-cell">Page problems we find and flag before the customer tells us.<br>- Today&#x27;s baseline: 0 of 2 (missed both the 0-reviews bug and the Nov/Dec slow Listings pages despite logs having them 20 days early).<br>- 4-Week Target: Catch 100% of &gt;20s slow-page and 0-review incidents on watched accounts before customer escalation.</td>
         </tr>
         <tr>
           <td class="label-cell">
-            <div class="field-title">5. Guardrail</div>
+            <div class="field-title">5. Guardrails</div>
             <div class="field-hint">What must not get worse</div>
           </td>
-          <td class="value-cell" contenteditable="true" data-field="F5_guardrail">1. Normal support speed stays same: 2.2 hrs median first response and 1.1 days median close time should not get worse.<br>2. No release delays: No blocking product launches, no app slowdown due to logging, and no manual checking for low-risk accounts.<br>3. Data &amp; access safe: No patient data or passwords in logs, permissions stay as-is, and 0 escalated cases auto-closed.</td>
+          <td class="value-cell">- Support speed stays fast: First reply stays around 2.2 hours median.<br>- Zero alert spam: Capped at 1 alert per page/account/day (20s threshold).<br>- Privacy &amp; rules intact: Zero patient or reviewer PII inside alerts; no launch freeze; urgent/escalated cases never auto-close.</td>
         </tr>
         <tr>
           <td class="label-cell">
             <div class="field-title">6. Named Verifier</div>
-            <div class="field-hint">Customer, CSM or operator who will say it worked</div>
+            <div class="field-hint">Who will say it worked</div>
           </td>
-          <td class="value-cell" contenteditable="true" data-field="F6_verifier">- Customer side: Alex (Director of Marketing) (Director of Marketing) and Maya (Partnership Marketing Mgr) (Brand &amp; Partnership Marketing Manager) at Metro Rehab Group - confirm pages load properly in morning and reporting issues is easy.<br>- Internal side: New Healthcare CSM (new Healthcare CSM) - confirms all open cases and Former CSM&#x27;s handoff points are clear in Salesforce.</td>
+          <td class="value-cell">Maya (Partnership Marketing Mgr) at Multi-Clinic Group (saw 0 reviews first thing every morning before hospital partner reports) + Incoming CSM (incoming Healthcare CSM). Weekly 1-question check: &#x27;Did your pages open fine this week?&#x27;</td>
         </tr>
         <tr>
           <td class="label-cell">
-            <div class="field-title">7. Smallest 4-Week Test</div>
-            <div class="field-hint">Testable in 4 weeks without new headcount</div>
+            <div class="field-title">7. Four-Week Test</div>
+            <div class="field-hint">Dec 16 to Jan 12 rollout</div>
           </td>
-          <td class="value-cell" contenteditable="true" data-field="F7_four_week_test">Run 4-week pilot on 10 big Healthcare Watch accounts, starting with Metro Rehab Group (Tenant 44701):<br>- Week 1: Fix moved-Jira sync, update CSM in Salesforce from Former CSM to New Healthcare CSM, disable auto-close on Watch escalations, and confirm PERF-895 fix in writing with Alex &amp; Maya before closing CS-94981 &amp; CS-95407.<br>- Week 2: Enable auto-error log capture (&gt;10s load, zero reviews load, 25%+ drop in review requests) for these 10 accounts.<br>- Week 3: Support handles all new issues for these 10 accounts using auto-captured logs (strictly 0 browser log requests to customer).<br>- Week 4: Check metrics with New Healthcare CSM and confirm with Alex (Director of Marketing) in biweekly call that daily work feels smoother.</td>
+          <td class="value-cell">- Week 1 (from Dec 16): Turn on Alert 1 (&gt;20s) for Multi-Clinic Group only; assign 1 owner to open cases CS-94981 &amp; CS-95407.<br>- Week 2 (from Dec 23): Turn on Alert 2 (0 reviews on active account) + enforce &#x27;close only when customer says yes&#x27; rule.<br>- Week 3 (from Dec 30): Expand to other low-health Watch accounts.<br>- Week 4 (Jan 6 to 12): Compare alerts caught vs customer-reported tickets and verify with Maya.</td>
         </tr>
         <tr>
           <td class="label-cell">
             <div class="field-title">8. Wednesday Test Plan</div>
-            <div class="field-hint">The first signal your solution should catch</div>
+            <div class="field-hint">First signal caught on real logs</div>
           </td>
-          <td class="value-cell" contenteditable="true" data-field="F8_wednesday_signal">First signal tomorrow (Wednesday):<br>1. Stuck handoff check: Immediately flags Metro Rehab Group cases CS-94981 &amp; CS-95407 (showing IN DEV at 119 days even though Jira PERF-895 is Done) and flags inactive CSM Former CSM still mapped on account.<br>2. Silent issue check: On Tenant 44701, if location switch takes &gt;10s, Reviews tab loads zeros, or NativeSync request volume drops, Support gets the exact error log automatically without asking Alex or Maya.</td>
+          <td class="value-cell">- Replay Alert 1 (&gt;20s) on production logs: Must catch Nov 17 Listings wait (20.8s / up to 4m 21s) — 20 days before Dec 7 ticket.<br>- Noise check on Dec 1–14 logs: Produces exactly 5 alerts for Multi-Clinic Group (Listings on Dec 1, 2, 7, 8 + Reviews 99s wait on Dec 8), all real long waits.</td>
         </tr>
         </tbody>
       </table>
@@ -1014,195 +1165,175 @@
       <div class="rules-bar">
         <span><b>✓</b> No New Hires / No Overtime</span>
         <span><b>✓</b> No Launch Delays / No Manual Low-Risk Checks</span>
-        <span><b>✓</b> Data, Privacy &amp; Permissions Safe</span>
+        <span><b>✓</b> Zero Patient/Reviewer PII in Alerts</span>
         <span><b>✓</b> 4-Week Test + Named Verifier + 1 Metric</span>
         <span><b>✓</b> Fixes Team Handoffs (Blames Nobody)</span>
       </div>
     </div>
-  </div>
+
+    <!-- Everything below is hidden when printing the 1-page PDF -->
+    <div class="no-print">
+      <div class="panel-card">
+        <div class="panel-head">
+          <span>Why 20 Seconds? Backtested on Real Production Logs (Dec 1 &ndash; Dec 14)</span>
+          <span class="tag tag-green">PROVEN ON REAL LOGS</span>
+        </div>
+        <div class="panel-body">
+          <div class="kpi-row">
+            <div class="kpi-box"><div class="kpi-num warn-txt">18 alerts</div><div class="kpi-lbl">At 10s limit (too noisy)</div></div>
+            <div class="kpi-box"><div class="kpi-num warn-txt">11 alerts</div><div class="kpi-lbl">At 15s limit</div></div>
+            <div class="kpi-box" style="border-color:var(--vib-green);"><div class="kpi-num ok-txt">5 alerts ✓</div><div class="kpi-lbl">At 20s limit (Our Choice!)</div></div>
+            <div class="kpi-box"><div class="kpi-num cyan-txt">4 alerts</div><div class="kpi-lbl">At 30s limit</div></div>
+          </div>
+          <div style="font-size:12.5px;color:#d4d4d8;">
+            • All <b>5 alerts at 20s</b> were genuine pain: Listings on Dec 1, 2, 7, 8 + Reviews on Dec 8 (99s)—and replaying Nov logs catches <b>Nov 17 (20 days before Dec 7 ticket)</b>.<br>
+            • Across <i>all</i> customers, Dec 7 alone would fire 214 alerts—which is why Week 1 starts tightly on Multi-Clinic Group (`Watch` cohort) with 1 alert/page/day.
+          </div>
+        </div>
+      </div>
+
+      <div class="banner-strip" style="border-left-color:var(--vib-green);">
+        <div>
+          <h2>Every Excellence Suggestion Across All Teams</h2>
+          <p>Concrete, zero-headcount actions across Support, Engineering, QA, CS/Sales, Unused Signals, and our own Actions team.</p>
+        </div>
+      </div>
+
+      <div class="grid-3">
+        <div class="panel-card">
+          <div class="panel-head"><span>For Multi-Clinic Group This Week (No Code)</span><span class="tag tag-green">NOW</span></div>
+          <div class="panel-body">
+            <ul class="clean-list">
+              <li>Put <b>one owner's name</b> on every open case in Salesforce.</li>
+              <li>Measure load time on their actual account before saying "fixed".</li>
+              <li>Send one short note: what broke, what changed, what is still open.</li>
+              <li>Tell them proactively about Dec 8 slowness &amp; the Dec 10 fix (1.2s now!).</li>
+              <li>Ask Alex: <i>"Which bugs did you stop reporting?"</i></li>
+              <li>Re-open/review urgent case <code>CS-10067</code> that auto-closed itself.</li>
+              <li>Hand Incoming CSM the 4 open items: Apple names, NativeSync, Yelp, license true-up.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="panel-card">
+          <div class="panel-head"><span>Support Suggestions</span><span class="tag tag-blue">SUPPORT</span></div>
+          <div class="panel-body">
+            <ul class="clean-list">
+              <li>Add a <b>"Report this page"</b> button (auto-sends page, user, time &amp; filters—zero browser recordings).</li>
+              <li>On every new bug, check: <i>"Does another customer have this too?"</i></li>
+              <li>If unreproducible in <b>2 tries</b>, enable tenant tracing—stop blind retries (8 tries wasted on REV-5819).</li>
+              <li>Hard-block auto-close on any urgent/escalated case.</li>
+              <li>Include still-open cases when reporting close-time metrics.</li>
+              <li>Treat HAR files as last resort (can hold auth tokens; scrub if ever used).</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="panel-card">
+          <div class="panel-head"><span>Engineering Suggestions</span><span class="tag tag-purple">ENG</span></div>
+          <div class="panel-body">
+            <ul class="clean-list">
+              <li><b>Never show 0</b> when data fails to load—show <i>"Could not load, try again"</i>.</li>
+              <li>Standardize one meaning for an empty filter <code>[]</code> across all services.</li>
+              <li>Port the empty-filter fix into shared filter code to cover the <b>38 other files</b>.</li>
+              <li>Add logs to AI page + pre-build AI reports for all 447 clinics (show <i>"Preparing report"</i> for new clinics).</li>
+              <li>Add browser monitoring to Reviews (Actions team merged theirs Dec 14—share playbook!).</li>
+              <li>Assign a developer within <b>1 working day</b> on escalated bugs (AI-895 waited 7d).</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="panel-card">
+          <div class="panel-head"><span>QA &amp; Release Definition of Done</span><span class="tag tag-amber">QA</span></div>
+          <div class="panel-body">
+            <ul class="clean-list">
+              <li>Verify customer fixes using that customer's scale &amp; saved filter settings (not just a clean test tenant).</li>
+              <li>Add regression case: clear location filter &rarr; leave page &rarr; return.</li>
+              <li><b>"Done" requires 3 things:</b> live load verified, customer told in writing, and Salesforce status updated.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="panel-card">
+          <div class="panel-head"><span>Customer Success &amp; Sales</span><span class="tag tag-blue">CS &amp; SALES</span></div>
+          <div class="panel-body">
+            <ul class="clean-list">
+              <li>Reassign every open case by name <i>before</i> a departing CSM's last day.</li>
+              <li>Reserve 10 mins in biweekly calls for small unreported friction.</li>
+              <li>Onboard a 3rd regular user at Multi-Clinic Group to reduce 2-person bottleneck.</li>
+              <li>Engage <b>Chief Growth Officer</b> (CGO who signs the contract, never on recorded calls).</li>
+              <li>Bring a <i>"You told us &rarr; We fixed"</i> scorecard to the next QBR.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="panel-card">
+          <div class="panel-head"><span>Unused Signals &amp; Our Actions Team</span><span class="tag tag-red">ACT NOW</span></div>
+          <div class="panel-body">
+            <ul class="clean-list">
+              <li><b>Pendo signals:</b> Map which pages drove the <b>69 rage clicks</b> &amp; <b>2,125 dead clicks</b> (only 4 error clicks = silent bugs!).</li>
+              <li><b>10 moved Jira tickets (Sep 3):</b> Reconcile <code>AEI-391..896</code> against Salesforce.</li>
+              <li><b>Review request drops:</b> Alert automatically on LegacySync/NativeSync dips.</li>
+              <li><b>Our Actions Team:</b> Verify &amp; close <code>FILT-4827</code>, test Actions with empty location filter, and cut our ticket service's <b>16% call load</b> on the Listings service!</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="panel-card">
+        <div class="panel-head">
+          <span>Open Questions Still Not Proven &amp; How to Settle Them</span>
+          <span class="tag tag-amber">OPEN CHECKS</span>
+        </div>
+        <div class="table-scroll">
+          <table class="sys-table">
+            <thead><tr><th>Open Point</th><th>How We Settle It</th></tr></thead>
+            <tbody>
+              <tr><td>Are Salesforce cases <code>CS-94981</code> and <code>CS-95407</code> still open today?</td><td>Open both cases in Salesforce and check live status.</td></tr>
+              <tr><td>Did anyone tell Multi-Clinic Group about Dec 7–8 slowness and the Dec 10 fix?</td><td>Check directly with Support or Incoming CSM.</td></tr>
+              <tr><td>Did the Sep 3 Jira project move freeze Salesforce status sync?</td><td>Compare all 10 moved <code>AEI-*</code> tickets against their linked Salesforce cases.</td></tr>
+              <tr><td>Can Survey pages still show the same 0-count bug?</td><td>Clear the location filter on a Survey report in QA and verify.</td></tr>
+              <tr><td>For Alert 2: how to distinguish a truly empty clinic from a broken 0-load?</td><td>Compare payload/account total review count in logs against a genuinely 0-review page.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
 
 </div>
 
 <script>
-const PRESETS = {"recommended_hybrid": {"F1_problem": "Only 2 people manage all 447 Metro Rehab Group clinics on our platform (96% of activity), but when pages hung or showed zeros, customer itself had to capture browser logs for us and their latency case is still open after 119 days even though Eng marked it Done.", "F2_intervention": "Diagnostic + Process + Gate (3 simple steps so customer doesn't have to chase us):\n1. Auto-capture error logs on our side (Code): For big accounts (100+ clinics), whenever page load crosses 10s, Reviews tab returns 0 count, or daily review requests drop by 25%+, system auto-attaches error trace to Salesforce so we never ask customer for browser logs.\n2. Sync moved Jira tickets + written confirmation (Process): Keep Jira-Salesforce sync working even if ticket moves projects (PLAT-2542 to PERF-895). Once Jira is Done, Support must confirm fix in writing with customer before closing case. Stop auto-closing escalated cases.\n3. 48-hr CSM handoff rule (Gate): When a CSM leaves company, Salesforce auto-assigns their open cases and Watch accounts to backup CSM within 48 hours.", "F3_who_and_stop": "Who does it: Triage Eng sets up auto-error log; Salesforce Admin fixes Jira sync and CSM handoff rule; Support Lead & New Healthcare CSM (new CSM) send written fix confirmation to customer.\nWhat they stop doing (no new hires, no overtime): Support & TAMs stop doing 30-min calls teaching customers how to pull network logs and stop wasting time trying to repro via impersonation; CSMs stop manually raising status tickets for customer (Former CSM raised 25 of 57 cases); Eng stops getting pulled into repeat leadership escalations (10 escalations on this account).", "F4_primary_metric": "Days taken from ticket open till customer gets written confirmation that fix is working (for slow load and wrong data bugs).\n- Today's baseline: 78 to 119+ days (REV-5819 took 78 days; latency cases CS-94981 & CS-95407 are still open at 119 days with 0 confirmation to customer).\n- 4-week target: Written confirmation to customer within 5 working days of Eng fix, and 0 customers asked for browser logs.", "F5_guardrail": "1. Normal support speed stays same: 2.2 hrs median first response and 1.1 days median close time should not get worse.\n2. No release delays: No blocking product launches, no app slowdown due to logging, and no manual checking for low-risk accounts.\n3. Data & access safe: No patient data or passwords in logs, permissions stay as-is, and 0 escalated cases auto-closed.", "F6_verifier": "- Customer side: Alex (Director of Marketing) (Director of Marketing) and Maya (Partnership Marketing Mgr) (Brand & Partnership Marketing Manager) at Metro Rehab Group - confirm pages load properly in morning and reporting issues is easy.\n- Internal side: New Healthcare CSM (new Healthcare CSM) - confirms all open cases and Former CSM's handoff points are clear in Salesforce.", "F7_four_week_test": "Run 4-week pilot on 10 big Healthcare Watch accounts, starting with Metro Rehab Group (Tenant 44701):\n- Week 1: Fix moved-Jira sync, update CSM in Salesforce from Former CSM to New Healthcare CSM, disable auto-close on Watch escalations, and confirm PERF-895 fix in writing with Alex & Maya before closing CS-94981 & CS-95407.\n- Week 2: Enable auto-error log capture (>10s load, zero reviews load, 25%+ drop in review requests) for these 10 accounts.\n- Week 3: Support handles all new issues for these 10 accounts using auto-captured logs (strictly 0 browser log requests to customer).\n- Week 4: Check metrics with New Healthcare CSM and confirm with Alex (Director of Marketing) in biweekly call that daily work feels smoother.", "F8_wednesday_signal": "First signal tomorrow (Wednesday):\n1. Stuck handoff check: Immediately flags Metro Rehab Group cases CS-94981 & CS-95407 (showing IN DEV at 119 days even though Jira PERF-895 is Done) and flags inactive CSM Former CSM still mapped on account.\n2. Silent issue check: On Tenant 44701, if location switch takes >10s, Reviews tab loads zeros, or NativeSync request volume drops, Support gets the exact error log automatically without asking Alex or Maya."}, "variant_a_diagnostic": {"F1_problem": "When Support impersonated Metro Rehab Group, issue didn't show up on our side, so their 2-person marketing team (doing 96% of activity across 447 clinics) had to capture browser network logs themselves while zero-reviews bug took 78 days to fix.", "F2_intervention": "Diagnostic & Code - Auto-capture tenant error logs:\n1. Auto-save backend/browser error trace whenever any 100+ clinic account faces >10s page load or gets all zeros on Reviews tab.\n2. Give a 1-click 'Report Issue' option in app that auto-attaches tenant ID, location filter, and last 5 slow/empty API calls to Salesforce ticket so customer never opens Chrome DevTools.", "F3_who_and_stop": "Who does it: Triage/Platform Eng + Support Lead.\nWhat they stop doing: Support & TAMs stop doing 30-min calls teaching customers how to capture HAR logs; Eng stops spending weeks guessing on 'unable to reproduce' tickets.", "F4_primary_metric": "% of slow-load or zero-data bugs reproduced from our own logs on first contact without asking customer for browser logs.\n- Baseline today: 0% on REV-5819 (78 days) and PERF-895 (needed live Aug 11 call).\n- 4-week target: 85%+ reproduced from our own logs within 48 hours.", "F5_guardrail": "Keep 2.2h first reply and 1.1d normal close time; no app slowdown; no patient data/PII in logs; no release delays.", "F6_verifier": "Alex (Director of Marketing) (Metro Rehab Group) - confirms reporting bugs takes one click without log capture; Support Lead - confirms traces appear in Salesforce.", "F7_four_week_test": "Week 1: Enable auto-trace (>10s load & 0-count Reviews) on Tenant 44701 + 9 Watch accounts. Week 2: Show last 5 slow traces inside Salesforce case. Week 3: Triage all new bugs for these 10 accounts without asking customer for logs. Week 4: Check rage/dead clicks (baseline: 69 rage, 2125 dead clicks) and confirm with Alex.", "F8_wednesday_signal": "Tomorrow morning if Reviews tab loads zeros or location switch takes >10s on Tenant 44701, error log is captured automatically on our side without bothering Alex or Maya."}, "variant_b_closed_loop": {"F1_problem": "Due to broken handoffs between teams, Metro Rehab Group latency cases are still open after 119 days in Salesforce even though Jira PERF-895 is Done, one Sep 2026 leadership escalation got auto-closed, and ex-CSM Former CSM (who filed 25 of 57 cases) is still listed as owner.", "F2_intervention": "Process & Gate - Fix cross-team sync and customer loop closure:\n1. Keep Jira-Salesforce sync intact when tickets move projects (PLAT-2542 to PERF-895), and require written customer confirmation before closing any Jira-linked case.\n2. Block auto-close on all escalated cases and Watch accounts.\n3. Auto-reassign open cases and Watch accounts within 48 hours whenever a CSM leaves.", "F3_who_and_stop": "Who does it: Salesforce Admin + Support Leads + New Healthcare CSM (CSM).\nWhat they stop doing: CSMs stop manually raising half the tickets for customer (25 of 57) and chasing Eng manually for updates; Support stops handling repeat escalations caused by unconfirmed fixes.", "F4_primary_metric": "Days gap between Jira marked Done and customer getting written confirmation.\n- Baseline today: 119+ days open on CS-94981 & CS-95407 (0 confirmations sent) and 32+ days with inactive CSM.\n- 4-week target: Within 3 working days for 100% of fixed bugs; 0 accounts with inactive CSM.", "F5_guardrail": "Keep 2.2h first response and 1.1d normal close speed; no launch delays for Eng; all customer data permissions intact.", "F6_verifier": "Alex (Director of Marketing) & Maya (Partnership Marketing Mgr) (Metro Rehab Group) - confirm written closure note and working fix; New Healthcare CSM (CSM) - confirms clean ownership in Salesforce.", "F7_four_week_test": "Week 1: Fix Jira-move sync, stop auto-close on Watch escalations, update Former CSM to New Healthcare CSM in Salesforce, and confirm PERF-895 with Alex/Maya. Week 2: Enable 48h inactive-CSM handoff rule. Weeks 3-4: Run across Healthcare Watch accounts and verify 100% written sign-off.", "F8_wednesday_signal": "Tomorrow's check catches Metro Rehab Group stuck cases CS-94981 & CS-95407 (Jira PERF-895 Done vs SFDC IN DEV), blocks auto-close, and updates CSM from Former CSM to New Healthcare CSM."}};
-const STORAGE_KEY = "team3_day1_live_edits_v5";
-let reconciled = false;
+const VALID_SECTIONS = ["overview", "zeros", "logs", "broke", "plan"];
 
-function switchTab(tabId, btnEl) {
-  document.querySelectorAll(".tab-panel").forEach(p => p.classList.remove("active"));
-  document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
-  document.getElementById(tabId).classList.add("active");
-  if (btnEl) btnEl.classList.add("active");
-}
-
-function printOnePager() {
-  window.print();
-}
-
-function copyShareUrl() {
-  const state = {};
-  document.querySelectorAll("[data-field]").forEach(el => {
-    state[el.dataset.field] = el.innerText;
+function openSection(id, ev) {
+  if (ev) ev.preventDefault();
+  if (!VALID_SECTIONS.includes(id)) id = "overview";
+  document.querySelectorAll(".tab-panel").forEach(el => el.classList.remove("active"));
+  document.querySelectorAll(".tab-btn").forEach(btn => {
+    btn.classList.toggle("active", btn.getAttribute("href") === "#" + id);
   });
-  const encoded = btoa(unescape(encodeURIComponent(JSON.stringify(state))));
-  const url = window.location.origin + window.location.pathname + "#edits=" + encoded;
-  navigator.clipboard.writeText(url).then(() => {
-    alert("Copied live share link with your latest edits!");
-  });
-}
-
-function runLiveTraceDemo() {
-  const box = document.getElementById("live-trace-box");
-  const out = document.getElementById("live-trace-output");
-  box.style.display = "block";
-  out.innerHTML = '<span class="log-ts">[Running...]</span> Customer Alex (Director of Marketing) switched clinic filter on Tenant 44701 (447 clinics)...';
-  setTimeout(() => {
-    out.innerHTML += '\n<span class="log-warn">[ANOMALY DETECTED]</span> Query crossed 10,000ms threshold (actual: 14,920ms) | reviews_returned=0 on active clinic group "Hospital Partner"';
-  }, 400);
-  setTimeout(() => {
-    out.innerHTML += '\n<span class="log-info">[AUTO-TRACE HOOK]</span> Saved backend span + slow ES shard query -> trace_id=trc_44701_9941a (0 patient PII fields)';
-  }, 850);
-  setTimeout(() => {
-    out.innerHTML += '\n<span class="log-ok">[SALESFORCE SYNC]</span> Auto-attached trace_id=trc_44701_9941a + slow query summary to SFDC Tenant 44701 sidebar. Support &amp; Eng can debug immediately without asking Alex for Chrome HAR logs!';
-  }, 1300);
-}
-
-function setSimMode(mode) {
-  const bBroken = document.getElementById("btn-mode-broken");
-  const bFixed = document.getElementById("btn-mode-fixed");
-  const k1 = document.getElementById("cust-kpi-1");
-  const k2 = document.getElementById("cust-kpi-2");
-  const k3 = document.getElementById("cust-kpi-3");
-  const loadB = document.getElementById("cust-load-badge");
-  const tag = document.getElementById("cust-status-tag");
-  const msg = document.getElementById("cust-banner-msg");
-
-  if (mode === "fixed") {
-    bBroken.classList.remove("active-mode");
-    bFixed.classList.add("active-mode");
-    k1.textContent = "14,820"; k1.className = "kpi-num ok-num";
-    k2.textContent = "4.8 ★"; k2.className = "kpi-num ok-num";
-    k3.textContent = "2.1s"; k3.className = "kpi-num ok-num";
-    loadB.textContent = "Load: 1.8s (Auto-Trace Armed)";
-    loadB.style.color = "var(--vib-green)";
-    tag.textContent = "VERIFIED & TRACE ARMED";
-    tag.className = "tag tag-green";
-    msg.className = "alert-box-green";
-    msg.innerHTML = "<b>After Engineer + Process Fix:</b> Pre-aggregated 447-clinic cache serves real counts right away; if any query crosses 10s or returns unexpected 0s, backend auto-attaches <code>trace_id</code> to Salesforce—Alex &amp; Maya never touch Chrome DevTools.";
-  } else {
-    bFixed.classList.remove("active-mode");
-    bBroken.classList.add("active-mode");
-    k1.textContent = "0"; k1.className = "kpi-num zero-bug";
-    k2.textContent = "0.0 ★"; k2.className = "kpi-num zero-bug";
-    k3.textContent = "6m 12s"; k3.className = "kpi-num zero-bug";
-    loadB.textContent = "Load: 184.2s";
-    loadB.style.color = "var(--vib-coral)";
-    tag.textContent = "REV-5819 & PERF-895 HIT";
-    tag.className = "tag tag-red";
-    msg.className = "alert-box-red";
-    msg.innerHTML = "<b>Silent Failure on Screen:</b> API timed out loading 447 clinic permissions + hospital partner filter, returned <code>HTTP 200</code> with empty array. UI shows <b>0 reviews</b> instead of an error—Maya has to refresh 2–3 times before sending Hospital Partner report!";
+  const target = document.getElementById(id);
+  if (target) target.classList.add("active");
+  if (location.hash !== "#" + id) {
+    history.replaceState(null, "", "#" + id);
   }
+  window.scrollTo({ top: 0, behavior: "instant" });
 }
 
-function toggleReconcile() {
-  reconciled = !reconciled;
-  const btn = document.getElementById("btn-reconcile");
-  const badge = document.getElementById("audit-badge");
-  const c1 = document.getElementById("sfdc-cell-1");
-  const b1 = document.getElementById("break-cell-1");
-  const c3 = document.getElementById("sfdc-cell-3");
-  const b3 = document.getElementById("break-cell-3");
-  const c5 = document.getElementById("sfdc-cell-5");
-  const b5 = document.getElementById("break-cell-5");
-
-  if (reconciled) {
-    btn.innerHTML = "&#8634; Reset to Dec 7 Broken State";
-    badge.textContent = "WEDNESDAY SIGNAL CAUGHT & RECONCILED";
-    badge.className = "tag tag-green";
-    c1.innerHTML = '<span class="tag tag-blue">Pending Customer Confirm</span><br><span class="mono" style="color:var(--vib-green);">Synced: PERF-895 = DONE</span>';
-    b1.innerHTML = '<b style="color:var(--vib-green);">Caught!</b> Followed moved Jira ID (<code>PLAT-2542</code> &rarr; <code>PERF-895</code>); queued plain-English confirmation note to Alex &amp; Maya before closing.';
-    c3.innerHTML = '<span class="tag tag-green">Auto-Close Blocked</span><br>24h Volume Check Active';
-    b3.innerHTML = '<b style="color:var(--vib-green);">Protected!</b> Escalated/Watch cases cannot auto-close; &gt;25% review-request drop alerts Support before customer notices.';
-    c5.innerHTML = '<span class="tag tag-green">CSM: New Healthcare CSM (Assigned)</span><br><span class="tag tag-amber" style="margin-top:4px;">SFDC Risk: Watch</span>';
-    b5.innerHTML = '<b style="color:var(--vib-green);">Reassigned!</b> 48h inactive-CSM rule moved Former CSM\'s open items (NativeSync, Apple Maps, Yelp, true-ups) to New Healthcare CSM in Salesforce.';
-  } else {
-    btn.innerHTML = "&#9654; Run Wednesday Auto-Check &amp; Reconcile";
-    badge.textContent = "4 BROKEN HANDOFFS DETECTED";
-    badge.className = "tag tag-red";
-    c1.innerHTML = '<span class="tag tag-amber">SFDC: OPEN (119d)</span><br><span class="mono" style="color:var(--vib-coral);">Jira_Status: "IN DEV"</span><br>Written confirm: <b>None</b>';
-    b1.innerHTML = 'Moving Jira project (<code>IE</code> &rarr; <code>AEI</code>) broke webhook sync. Eng thinks Done; Support sees IN DEV; Alex (Director of Marketing) never informed!';
-    c3.innerHTML = '<span class="tag tag-red">CS-10067 AUTO-CLOSED</span><br>Cutover still pending';
-    b3.innerHTML = 'Customer caught drop before us both times; Sep 2026 <b>leadership escalation got auto-closed</b>!';
-    c5.innerHTML = '<span class="tag tag-red">CSM: Former CSM (Left)</span><br><span class="tag tag-green" style="margin-top:4px;">SFDC Risk: Low</span>';
-    b5.innerHTML = '32+ days after Former CSM left, Salesforce still shows Former CSM as CSM &amp; Risk "Low" despite 29% price cut &amp; CGO Chief Growth Officer never on a call.';
-  }
-}
-
-function saveCurrentToLocal() {
-  const state = {};
-  document.querySelectorAll("[data-field]").forEach(el => {
-    state[el.dataset.field] = el.innerText;
-  });
-  localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-}
-
-function loadPreset(name) {
-  const p = PRESETS[name];
-  if (!p) return;
-  document.querySelectorAll("[data-field]").forEach(el => {
-    const k = el.dataset.field;
-    if (p[k] !== undefined) {
-      el.innerHTML = p[k].replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/\n/g, "<br>");
-    }
-  });
-  saveCurrentToLocal();
-}
-
-function resetSaved() {
-  localStorage.removeItem(STORAGE_KEY);
-  location.reload();
-}
-
-document.querySelectorAll("[data-field]").forEach(el => {
-  el.addEventListener("input", saveCurrentToLocal);
-});
-
-// Support URL hash for previewing tabs (#tab-logs, #tab-tickets, #tab-plan) or shared edits (#edits=...)
 window.addEventListener("DOMContentLoaded", () => {
-  const rawHash = window.location.hash.replace("#", "");
-  if (rawHash.startsWith("edits=")) {
-    try {
-      const decoded = JSON.parse(decodeURIComponent(escape(atob(rawHash.slice(6)))));
-      document.querySelectorAll("[data-field]").forEach(el => {
-        const k = el.dataset.field;
-        if (decoded[k]) {
-          el.innerHTML = decoded[k].replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/\n/g, "<br>");
-        }
-      });
-      const btns = document.querySelectorAll(".tab-btn");
-      switchTab("tab-plan", btns[3] || null);
-    } catch (e) {}
-  } else if (rawHash && document.getElementById(rawHash)) {
-    const idx = ["tab-sim", "tab-logs", "tab-tickets", "tab-plan"].indexOf(rawHash);
-    const btns = document.querySelectorAll(".tab-btn");
-    switchTab(rawHash, btns[idx] || null);
+  const h = location.hash.replace("#", "");
+  if (VALID_SECTIONS.includes(h)) {
+    openSection(h);
   }
 });
 
-if (!navigator.webdriver) {
-  const saved = localStorage.getItem(STORAGE_KEY);
-  if (saved) {
-    try {
-      const parsed = JSON.parse(saved);
-      document.querySelectorAll("[data-field]").forEach(el => {
-        const k = el.dataset.field;
-        if (parsed[k]) {
-          el.innerHTML = parsed[k].replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/\n/g, "<br>");
-        }
-      });
-    } catch (e) {}
+window.addEventListener("hashchange", () => {
+  const h = location.hash.replace("#", "");
+  if (VALID_SECTIONS.includes(h)) {
+    openSection(h);
   }
-}
+});
 </script>
 </body>
 </html>
