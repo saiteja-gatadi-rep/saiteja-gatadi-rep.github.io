@@ -388,45 +388,88 @@
     color: var(--vib-green);
   }
 
-  /* Floating Slide Pager (Bottom Right — Super Easy During Screen Share) */
+  /* Super Easy Bottom Pager Bar */
   .pager {
     position: fixed;
-    right: 24px;
-    bottom: 18px;
+    left: 50%;
+    transform: translateX(-50%);
+    bottom: 16px;
     z-index: 250;
-    background: rgba(35, 35, 41, 0.96);
-    border: 1px solid var(--border-matte);
-    border-radius: 12px;
-    padding: 7px 10px;
+    background: rgba(28, 28, 34, 0.96);
+    backdrop-filter: blur(10px);
+    border: 1px solid #4a4a56;
+    border-radius: 999px;
+    padding: 7px 12px;
     display: flex;
     align-items: center;
     gap: 12px;
-    box-shadow: 0 8px 24px rgba(0,0,0,0.45);
+    box-shadow: 0 10px 30px rgba(0,0,0,0.55);
   }
-  .pager button {
+  .pager button.nav-step {
     background: var(--bg-elevated);
     color: #fff;
     border: 1px solid #52525b;
-    border-radius: 8px;
-    padding: 7px 14px;
-    font-size: 13.5px;
-    font-weight: 700;
+    border-radius: 999px;
+    padding: 8px 16px;
+    font-size: 14px;
+    font-weight: 800;
     cursor: pointer;
+    white-space: nowrap;
   }
-  .pager button:hover:not(:disabled) {
+  .pager button.nav-step.next-cta {
     background: var(--vib-cyan);
     color: #09090b;
     border-color: var(--vib-cyan);
   }
-  .pager button:disabled {
-    opacity: 0.35;
+  .pager button.nav-step:hover:not(:disabled) {
+    filter: brightness(1.1);
+  }
+  .pager button.nav-step:disabled {
+    opacity: 0.3;
     cursor: default;
   }
-  .pager-count {
-    font-size: 13.5px;
-    font-weight: 700;
+  .pager-dots {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .dot-btn {
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    border: 1px solid #4a4a56;
+    background: var(--bg-box);
     color: var(--text-muted);
-    font-family: ui-monospace, monospace;
+    font-size: 12px;
+    font-weight: 800;
+    cursor: pointer;
+    display: grid;
+    place-items: center;
+    padding: 0;
+  }
+  .dot-btn:hover {
+    border-color: var(--vib-cyan);
+    color: #fff;
+  }
+  .dot-btn.active {
+    background: var(--vib-cyan);
+    border-color: var(--vib-cyan);
+    color: #09090b;
+    box-shadow: 0 0 10px rgba(0,229,255,0.4);
+  }
+  @media (max-width: 760px) {
+    .pager-dots { display: none; }
+  }
+  .takeaway-bar {
+    margin-top: 18px;
+    padding: 15px 20px;
+    border-radius: 12px;
+    background: rgba(0, 230, 118, 0.1);
+    border: 1px solid rgba(0, 230, 118, 0.45);
+    border-left: 5px solid var(--vib-green);
+    font-size: 18px;
+    line-height: 1.45;
+    color: #ecfdf5;
   }
 
   /* Hidden Print-Only 1-Page Sheet (Appears ONLY When Exporting PDF) */
@@ -482,63 +525,67 @@
 <!-- Screen-Share Slide Stage (10 Clean, Big-Font Slides) -->
 <div class="stage">
 
-  <!-- SLIDE 1: IN SHORT (#overview) -->
-  <section class="slide active" data-group="overview">
-    <div class="slide-step"><span class="num">Slide 1 / 10</span> 1. In Short</div>
-    <h1>Both Times We Already Had the Answer — It Got Stuck on the Way</h1>
+  <!-- SLIDE 1: SUPER SIMPLE OVERVIEW (#overview) -->
+  <section class="slide active" data-group="overview" data-label="Customer View">
+    <div class="slide-step"><span class="num">Slide 1 / 10</span> 1. Overview</div>
+    <h1>Two People Run 447 Clinics — And Hit Two Big Problems</h1>
 
     <div class="kpi-strip">
-      <div class="kpi"><div class="kpi-val cyan-txt">447</div><div class="kpi-label">Clinics (+1 new/week)</div></div>
-      <div class="kpi"><div class="kpi-val warn-txt">2 People</div><div class="kpi-label">Do 96% of 90d Work</div></div>
-      <div class="kpi"><div class="kpi-val bad-txt">0 Reviews</div><div class="kpi-label">139d Total (78d Here)</div></div>
-      <div class="kpi"><div class="kpi-val bad-txt">8m 11s</div><div class="kpi-label">Longest Wait in Logs</div></div>
-      <div class="kpi"><div class="kpi-val ok-txt">20 Days</div><div class="kpi-label">In Logs Before Ticket</div></div>
+      <div class="kpi"><div class="kpi-val cyan-txt">2 &rarr; 447</div><div class="kpi-label">2 Users Run All 447 Clinics</div></div>
+      <div class="kpi"><div class="kpi-val warn-txt">-29%</div><div class="kpi-label">Price Cut to Keep Them</div></div>
+      <div class="kpi"><div class="kpi-val warn-txt">64 Watch</div><div class="kpi-label">Health Score (No Auto-Renew)</div></div>
+      <div class="kpi"><div class="kpi-val purple-txt">No Time</div><div class="kpi-label">Stopped Reporting Every Bug</div></div>
     </div>
 
     <div class="grid-2">
-      <div class="card">
-        <h3>What I Checked <span class="badge b-cyan">TICKETS + CODE + LOGS</span></h3>
+      <div class="card" style="border-top:4px solid var(--vib-coral);">
+        <h3>Problem 1: Reviews Page Showed 0 <span class="badge b-red">78 DAYS WAIT</span></h3>
         <ul class="big-list">
-          <li><b>Problem 1 (Reviews showed 0):</b> Another customer told us on <b>June 11</b> — two months before Multi-Clinic Group on <b>Aug 11</b>.</li>
-          <li><b>Problem 2 (Very slow pages):</b> Our logs showed 8-minute waits on <b>Nov 17–19</b>, 20 days before any ticket had their name.</li>
-          <li><b>Hidden friction:</b> 69 rage clicks, 2,125 dead clicks, and 421 Google / 470 FB broken logins slowing down their account.</li>
+          <li>Opened with <b>0 reviews</b> every morning (needed 2–3 refreshes).</li>
+          <li>Another customer told us <b>2 months before</b> them (<b>139 days</b> total).</li>
+          <li>We had to ask them to record their own browser to find it.</li>
         </ul>
       </div>
-      <div class="card">
-        <h3>Why This Account Matters <span class="badge b-amber">HEALTH 64 • WATCH</span></h3>
+
+      <div class="card" style="border-top:4px solid var(--vib-amber);">
+        <h3>Problem 2: Pages Took Over 8 Minutes <span class="badge b-amber">8m 11s PEAK</span></h3>
         <ul class="big-list">
-          <li>Two people (Alex &amp; Maya) carry all <b>447 clinics</b> — they stopped reporting every bug because they have no time.</li>
-          <li>Renewed for 2 years in Aug 2026 only after a <b>29% price cut</b> against Competitor B (no auto-renew in 2028).</li>
-          <li>Their old CSM (filed 25 of 57 cases) left Nov 5 — Salesforce still listed him on Dec 7.</li>
+          <li>Listings hung up to <b>8 min 11 sec</b>; AI page hung <b>6+ minutes</b>.</li>
+          <li>Sitting in <b>our own logs 20 days before</b> we had a ticket for them.</li>
+          <li>Slowness case stayed open <b>119+ days</b> in Salesforce.</li>
         </ul>
       </div>
+    </div>
+
+    <div class="takeaway-bar">
+      <b class="ok-txt">Main Takeaway:</b> Both times, <b>we already had the info</b> in our tickets and logs — it just got stuck on the way.
     </div>
   </section>
 
   <!-- SLIDE 2: IF I WERE THE CUSTOMER (#overview) -->
-  <section class="slide" data-group="overview">
+  <section class="slide" data-group="overview" data-label="0 Reviews Bug">
     <div class="slide-step"><span class="num">Slide 2 / 10</span> 1. Customer View</div>
     <h1>If I Were the Customer, What Would I Say?</h1>
 
     <div class="grid-2">
       <div class="card">
-        <h3>What This Cost Me &amp; What Rebuilds Trust <span class="badge b-red">CUSTOMER SEAT</span></h3>
+        <h3>What It Cost Me <span class="badge b-red">2 PEOPLE • 447 CLINICS</span></h3>
         <ul class="big-list">
-          <li>"Every morning I refreshed 2–3 times just to send hospital numbers to Hospital Partner."</li>
-          <li>"I spent a 32-minute call recording my own browser to prove your bug."</li>
-          <li>"On Nov 19 I waited over <b>8 minutes</b> for one page."</li>
-          <li><b class="ok-txt">To trust you again:</b> Tell me before I tell you, show my page speed in writing, and give me one owner's name.</li>
+          <li>Refreshed 2–3 times every morning before sending hospital reports.</li>
+          <li>Spent a 32-minute call recording my browser for your team.</li>
+          <li>Waited <b>8+ minutes</b> for one page in November.</li>
+          <li><b class="ok-txt">To trust us again:</b> Tell me first, show my page speed, give me 1 owner's name.</li>
         </ul>
       </div>
 
       <div class="card" style="padding:0;overflow:hidden;">
         <table class="big-table">
-          <thead><tr><th>If we say this...</th><th>The customer will answer...</th></tr></thead>
+          <thead><tr><th>If we say...</th><th>Customer says...</th></tr></thead>
           <tbody>
-            <tr><td>"We replied in 2.2 hours."</td><td><b>"A fast reply is not a fix. I waited 78 days."</b></td></tr>
-            <tr><td>"We fixed slowness in Oct."</td><td><b>"Then why did I wait 8 mins in Nov and 2.5m on Dec 8?"</b></td></tr>
-            <tr><td>"You renewed, so you're happy."</td><td><b>"I signed at 29% less. I can leave in 2028."</b></td></tr>
-            <tr><td>"Send a browser recording."</td><td><b>"You have my account. Check your own logs."</b></td></tr>
+            <tr><td>"We replied in 2 hours."</td><td><b>"Fast reply &ne; fix. I waited 78 days."</b></td></tr>
+            <tr><td>"Fixed it in October."</td><td><b>"In Nov I waited 8 mins again."</b></td></tr>
+            <tr><td>"You renewed, so you're happy."</td><td><b>"At 29% less. I can leave in 2028."</b></td></tr>
+            <tr><td>"Send a browser recording."</td><td><b>"Check your own logs."</b></td></tr>
           </tbody>
         </table>
       </div>
@@ -823,11 +870,11 @@
 
 </div>
 
-<!-- Bottom-Right Slide Controls (Arrow Keys Work Too!) -->
+<!-- Centered Easy Pager Bar (Clickable Slide Numbers + Next Label + Arrow Keys) -->
 <div class="pager">
-  <button id="prev-btn" onclick="stepSlide(-1)">&larr; Back</button>
-  <span class="pager-count" id="slide-counter">1 / 10</span>
-  <button id="next-btn" onclick="stepSlide(1)">Next &rarr;</button>
+  <button class="nav-step" id="prev-btn" onclick="stepSlide(-1)">&larr; Back</button>
+  <div class="pager-dots" id="pager-dots"></div>
+  <button class="nav-step next-cta" id="next-btn" onclick="stepSlide(1)">Next &rarr;</button>
 </div>
 
 <!-- Print-Only 1-Page Facilitator Sheet -->
@@ -914,19 +961,38 @@
 
 <script>
 const slides = Array.from(document.querySelectorAll(".slide"));
+const SLIDE_NAMES = [
+  "Overview", "Customer View", "139-Day Wait", "Code Cause",
+  "Prod Logs", "Why Slow", "6 Broken Bridges", "Looked Fine vs Felt",
+  "1-Page Plan", "Team Fixes"
+];
 const GROUP_START = { overview: 0, zeros: 2, logs: 4, broke: 6, plan: 8 };
 let idx = 0;
+
+const dotsWrap = document.getElementById("pager-dots");
+slides.forEach((_, i) => {
+  const b = document.createElement("button");
+  b.className = "dot-btn" + (i === 0 ? " active" : "");
+  b.textContent = i + 1;
+  b.title = (i + 1) + ". " + (SLIDE_NAMES[i] || "");
+  b.onclick = () => showSlide(i);
+  dotsWrap.appendChild(b);
+});
 
 function showSlide(n, updateHash = true) {
   idx = Math.max(0, Math.min(slides.length - 1, n));
   slides.forEach((s, i) => s.classList.toggle("active", i === idx));
+  Array.from(dotsWrap.children).forEach((d, i) => d.classList.toggle("active", i === idx));
   const grp = slides[idx].dataset.group;
   document.querySelectorAll(".tab-btn").forEach(b => {
     b.classList.toggle("active", b.getAttribute("href") === "#" + grp);
   });
-  document.getElementById("slide-counter").textContent = (idx + 1) + " / " + slides.length;
   document.getElementById("prev-btn").disabled = idx === 0;
-  document.getElementById("next-btn").disabled = idx === slides.length - 1;
+  const nextBtn = document.getElementById("next-btn");
+  nextBtn.disabled = idx === slides.length - 1;
+  nextBtn.innerHTML = idx < slides.length - 1
+    ? "Next: " + SLIDE_NAMES[idx + 1] + " &rarr;"
+    : "Done ✓";
   if (updateHash && location.hash !== "#" + grp) {
     history.replaceState(null, "", "#" + grp);
   }
@@ -946,13 +1012,13 @@ function jumpGroup(grp, ev) {
 
 window.addEventListener("keydown", e => {
   if (e.metaKey || e.ctrlKey || e.altKey) return;
-  if (e.key === "ArrowRight" || e.key === "PageDown") { e.preventDefault(); stepSlide(1); }
+  if (e.key === "ArrowRight" || e.key === "PageDown" || e.key === " ") { e.preventDefault(); stepSlide(1); }
   if (e.key === "ArrowLeft" || e.key === "PageUp") { e.preventDefault(); stepSlide(-1); }
 });
 
 window.addEventListener("DOMContentLoaded", () => {
   const h = location.hash.replace("#", "");
-  if (GROUP_START[h] !== undefined) showSlide(GROUP_START[h], false);
+  showSlide(GROUP_START[h] !== undefined ? GROUP_START[h] : 0, false);
 });
 
 window.addEventListener("hashchange", () => {
