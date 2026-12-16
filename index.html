@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="robots" content="noindex, nofollow">
-<title>Multi-Clinic Group: What I Checked &amp; What I Found | Team 3</title>
+<title>Multi-Clinic Group: Complete Pin-to-Pin Walkthrough | Team 3</title>
 <style>
   @page {
     size: A4 portrait;
@@ -21,7 +21,7 @@
     --text-main: #f4f4f6;
     --text-muted: #a1a1aa;
 
-    /* Vibrant Accents */
+    /* Vibrant High-Contrast Accents */
     --vib-cyan: #00e5ff;
     --vib-green: #00e676;
     --vib-coral: #ff4757;
@@ -132,7 +132,7 @@
     filter: brightness(1.08);
   }
 
-  /* Fluid Laptop & Desktop Workspace */
+  /* Fluid Workspace */
   .workspace {
     width: 100%;
     max-width: 1640px;
@@ -191,6 +191,12 @@
     gap: 12px;
     margin-bottom: 16px;
   }
+  .grid-5 {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));
+    gap: 12px;
+    margin-bottom: 16px;
+  }
 
   .panel-card {
     background: var(--bg-surface);
@@ -202,7 +208,7 @@
     box-shadow: 0 6px 20px rgba(0,0,0,0.28);
     margin-bottom: 16px;
   }
-  .grid-2 .panel-card, .grid-3 .panel-card, .grid-4 .panel-card {
+  .grid-2 .panel-card, .grid-3 .panel-card, .grid-4 .panel-card, .grid-5 .panel-card {
     margin-bottom: 0;
   }
   .panel-head {
@@ -244,19 +250,19 @@
   /* Stat Tiles */
   .kpi-row {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(135px, 1fr));
     gap: 10px;
-    margin-bottom: 12px;
+    margin-bottom: 14px;
   }
   .kpi-box {
     background: var(--bg-terminal);
     border: 1px solid var(--border-matte);
     border-radius: 9px;
-    padding: 12px 10px;
+    padding: 11px 10px;
     text-align: center;
   }
   .kpi-num {
-    font-size: clamp(20px, 1.8vw, 26px);
+    font-size: clamp(19px, 1.7vw, 25px);
     font-weight: 800;
     font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
   }
@@ -264,11 +270,21 @@
   .ok-txt { color: var(--vib-green); }
   .warn-txt { color: var(--vib-amber); }
   .cyan-txt { color: var(--vib-cyan); }
+  .purple-txt { color: var(--vib-purple); }
   .kpi-lbl {
     font-size: 11px;
     color: var(--text-muted);
     margin-top: 4px;
     font-weight: 600;
+  }
+
+  code {
+    background: rgba(255,255,255,0.09);
+    color: var(--vib-cyan);
+    padding: 1px 5px;
+    border-radius: 4px;
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 0.92em;
   }
 
   /* Broken Bridge Cards (#broke) */
@@ -345,7 +361,7 @@
   /* 30-Day Production Log Horizontal Bars */
   .log-bar-row {
     display: grid;
-    grid-template-columns: 74px minmax(120px, 1.4fr) 74px minmax(180px, 2fr);
+    grid-template-columns: 74px minmax(120px, 1.4fr) 74px minmax(180px, 2.2fr);
     gap: 10px;
     align-items: center;
     padding: 7px 0;
@@ -390,7 +406,7 @@
     font-size: 12px;
   }
 
-  /* Tables */
+  /* Tables & Lists */
   .table-scroll {
     width: 100%;
     overflow-x: auto;
@@ -430,7 +446,7 @@
     margin-bottom: 6px;
   }
 
-  /* Swimlane Visual for #broke */
+  /* Swimlane Visual */
   .lane-row {
     display: grid;
     grid-template-columns: 150px 1fr;
@@ -441,22 +457,36 @@
     font-size: 12.5px;
   }
   @media (max-width: 640px) {
-    .lane-row {
-      grid-template-columns: 1fr;
-    }
+    .lane-row { grid-template-columns: 1fr; }
   }
-  .lane-name {
+  .lane-name { font-weight: 800; color: #ffffff; }
+  .lane-events { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+
+  /* Glossary Grid */
+  .gloss-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 10px;
+  }
+  .gloss-item {
+    background: var(--bg-terminal);
+    border: 1px solid var(--border-subtle);
+    border-radius: 8px;
+    padding: 10px 12px;
+  }
+  .gloss-term {
     font-weight: 800;
-    color: #ffffff;
+    color: var(--vib-cyan);
+    font-size: 12.5px;
+    margin-bottom: 3px;
   }
-  .lane-events {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
-    align-items: center;
+  .gloss-def {
+    font-size: 12px;
+    color: #d4d4d8;
+    line-height: 1.4;
   }
 
-  /* Read-Only One-Page Intervention Sheet (Matte Dark on Screen, Clean White on Print) */
+  /* Read-Only One-Page Intervention Sheet */
   .sheet {
     width: 100%;
     background: var(--bg-surface);
@@ -522,28 +552,10 @@
     vertical-align: top;
     overflow-wrap: anywhere;
   }
-  td.label-cell {
-    width: 24%;
-    background: var(--bg-elevated);
-  }
-  .field-title {
-    font-size: 13px;
-    font-weight: 800;
-    color: var(--vib-cyan);
-    line-height: 1.3;
-  }
-  .field-hint {
-    font-size: 11px;
-    color: var(--text-muted);
-    margin-top: 3px;
-  }
-  td.value-cell {
-    width: 76%;
-    font-size: 13px;
-    line-height: 1.5;
-    color: var(--text-main);
-    background: var(--bg-surface);
-  }
+  td.label-cell { width: 24%; background: var(--bg-elevated); }
+  .field-title { font-size: 13px; font-weight: 800; color: var(--vib-cyan); line-height: 1.3; }
+  .field-hint { font-size: 11px; color: var(--text-muted); margin-top: 3px; }
+  td.value-cell { width: 76%; font-size: 13px; line-height: 1.5; color: var(--text-main); background: var(--bg-surface); }
   @media (max-width: 720px) {
     table.intervention-table, table.intervention-table tbody, table.intervention-table tr, table.intervention-table td {
       display: block;
@@ -563,36 +575,15 @@
     font-size: 11.5px;
     color: #e4e4e7;
   }
-  .rules-bar span b {
-    color: var(--vib-green);
-  }
+  .rules-bar span b { color: var(--vib-green); }
 
   /* Print Stylesheet: Prints ONLY the clean 1-Page Facilitator Sheet */
   @media print {
-    html, body {
-      background: #ffffff !important;
-      color: #111827 !important;
-    }
-    .topnav, #overview, #zeros, #logs, #broke, .no-print {
-      display: none !important;
-    }
-    .workspace {
-      padding: 0 !important;
-      margin: 0 !important;
-      max-width: none !important;
-    }
-    #plan {
-      display: block !important;
-    }
-    .sheet {
-      width: 100% !important;
-      background: #ffffff !important;
-      color: #111827 !important;
-      margin: 0 !important;
-      padding: 0 !important;
-      border: none !important;
-      box-shadow: none !important;
-    }
+    html, body { background: #ffffff !important; color: #111827 !important; }
+    .topnav, #overview, #zeros, #logs, #broke, .no-print { display: none !important; }
+    .workspace { padding: 0 !important; margin: 0 !important; max-width: none !important; }
+    #plan { display: block !important; }
+    .sheet { width: 100% !important; background: #ffffff !important; color: #111827 !important; margin: 0 !important; padding: 0 !important; border: none !important; box-shadow: none !important; }
     .header { border-bottom: 2px solid #0f172a !important; padding-bottom: 5px !important; margin-bottom: 7px !important; }
     .kicker { font-size: 9.5px !important; color: #047857 !important; }
     .sheet h1 { font-size: 16px !important; color: #0f172a !important; }
@@ -615,15 +606,15 @@
 <div class="topnav">
   <div class="brand">
     <span class="brand-dot"></span>
-    <span class="brand-title">Multi-Clinic Group: What I Checked &amp; Found</span>
+    <span class="brand-title">Multi-Clinic Group: Complete Pin-to-Pin Walkthrough</span>
   </div>
 
   <div class="tabs">
-    <a class="tab-btn active" href="#overview" onclick="openSection('overview', event)">1. In Short &amp; Customer</a>
+    <a class="tab-btn active" href="#overview" onclick="openSection('overview', event)">1. Overview &amp; Account</a>
     <a class="tab-btn" href="#zeros" onclick="openSection('zeros', event)">2. 0 Reviews Bug</a>
-    <a class="tab-btn" href="#logs" onclick="openSection('logs', event)">3. Slow Pages &amp; Prod Logs</a>
+    <a class="tab-btn" href="#logs" onclick="openSection('logs', event)">3. Slow Pages &amp; Logs</a>
     <a class="tab-btn" href="#broke" onclick="openSection('broke', event)">4. Where Info Got Stuck</a>
-    <a class="tab-btn" href="#plan" onclick="openSection('plan', event)">5. 1-Page Plan &amp; Actions</a>
+    <a class="tab-btn" href="#plan" onclick="openSection('plan', event)">5. 1-Page Plan &amp; Solutions</a>
   </div>
 
   <div>
@@ -634,84 +625,167 @@
 <div class="workspace">
 
   <!-- =====================================================================
-       TAB 1: IN SHORT & CUSTOMER (#overview)
+       TAB 1: OVERVIEW, ACCOUNT BRIEFING & ALL 4 ROLE-REVERSAL SEATS (#overview)
        ===================================================================== -->
   <section id="overview" class="tab-panel active">
     <div class="banner-strip">
       <div>
-        <h2>In Short: Both Times We Already Had the Answer—It Got Stuck on the Way</h2>
-        <p>Checked across our Jira tickets, our codebase, and 30 days of production logs for Multi-Clinic Group (447 clinics).</p>
+        <h2>In Short: Both Times We Already Had the Info—It Got Stuck on the Way</h2>
+        <p>Complete pin-to-pin synthesis of the Case Packet, Account Briefing, Jira tickets, codebase, 30-day production logs, and Team 3 working notes.</p>
       </div>
       <div style="display:flex;gap:8px;flex-wrap:wrap;">
-        <span class="tag tag-red">Problem 1: 0 Reviews (139d total / 78d this customer)</span>
-        <span class="tag tag-amber">Problem 2: Slow Pages (up to 8m 11s in logs)</span>
+        <span class="tag tag-red">0 Reviews: 139d total / 78d this customer</span>
+        <span class="tag tag-amber">Slow Pages: 8m 11s peak + 421/470 broken creds</span>
       </div>
     </div>
 
     <div class="kpi-row">
-      <div class="kpi-box"><div class="kpi-num cyan-txt">447</div><div class="kpi-lbl">Clinics (+1 new/week)</div></div>
+      <div class="kpi-box"><div class="kpi-num cyan-txt">447</div><div class="kpi-lbl">Clinics (+1 new/wk; blank in SFDC)</div></div>
       <div class="kpi-box"><div class="kpi-num warn-txt">2 Users</div><div class="kpi-lbl">96% 90d work (87% 6m)</div></div>
       <div class="kpi-box"><div class="kpi-num bad-txt">-29%</div><div class="kpi-lbl">Discounted ARR Renewal vs Competitor B</div></div>
-      <div class="kpi-box"><div class="kpi-num warn-txt">64</div><div class="kpi-lbl">Health Score (Watch)</div></div>
+      <div class="kpi-box"><div class="kpi-num warn-txt">64</div><div class="kpi-lbl">Health (Watch — capped from 72)</div></div>
+      <div class="kpi-box"><div class="kpi-num bad-txt">421 / 470</div><div class="kpi-lbl">Google / FB Missing Credentials</div></div>
       <div class="kpi-box"><div class="kpi-num bad-txt">8m 11s</div><div class="kpi-lbl">Longest Prod Log Wait (Nov 19)</div></div>
-      <div class="kpi-box"><div class="kpi-num ok-txt">20 Days</div><div class="kpi-lbl">Logs Had It Before Any Ticket</div></div>
+      <div class="kpi-box"><div class="kpi-num ok-txt">20 Days</div><div class="kpi-lbl">Logs Had It Before Dec 7 Ticket</div></div>
     </div>
 
+    <!-- 5 Key Use Cases from Briefing Page 1 -->
+    <div class="panel-card">
+      <div class="panel-head">
+        <span>5 Key Use Cases: What They Bought Us For &amp; What Breaks When It Fails</span>
+        <span class="tag tag-blue">ACCOUNT BRIEFING P.1</span>
+      </div>
+      <div class="panel-body">
+        <div class="grid-5" style="margin-bottom:0;">
+          <div class="gloss-item">
+            <div class="gloss-term">1. Patient Review Generation</div>
+            <div class="gloss-def">Auto review requests via clinic EHR integration (moving LegacySync &rarr; NativeSync). <b>If it breaks:</b> Volume drops silently (escalated Dec '25 &amp; Sep '26; <code>CONN-1784</code> unmapped clinics fail silently).</div>
+          </div>
+          <div class="gloss-item">
+            <div class="gloss-term">2. Google, Apple &amp; Yelp Listings</div>
+            <div class="gloss-def">447 clinics + ~1 new clinic/wk. <b>If it breaks:</b> 22 of 57 cases here—2 Google suspensions in '26, Apple Maps stripping clinic names, slow Yelp rollout, 421 Google / 470 FB missing creds.</div>
+          </div>
+          <div class="gloss-item">
+            <div class="gloss-term">3. Review Monitoring &amp; Response</div>
+            <div class="gloss-def">Managed Service replies to positive reviews (<code>7,375 x $2</code>); marketing handles the rest. <b>If it breaks:</b> Reviews tab opens as <code>0</code>s until refreshed 2–3x (<code>REV-5819</code>, 78d).</div>
+          </div>
+          <div class="gloss-item">
+            <div class="gloss-term">4. Hospital Partner Reporting</div>
+            <div class="gloss-def">Clinic &amp; partner review counts (e.g., Hospital Partner) for leadership. <b>If it breaks:</b> Wrong or missing morning counts undercut credibility in front of hospital partners.</div>
+          </div>
+          <div class="gloss-item">
+            <div class="gloss-term">5. AI Search Visibility</div>
+            <div class="gloss-def">AI Location Presence Insights shows how clinics appear in AI answers. <b>If it breaks:</b> Uncached pages hung 6+ mins after switching locations (<code>AI-895</code>).</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Health Breakdown + Support/Contract/Users Details -->
     <div class="grid-2">
       <div class="panel-card">
         <div class="panel-head">
-          <span>What I Checked &amp; Found (Executive Summary)</span>
-          <span class="tag tag-blue">TICKETS + CODE + PROD LOGS</span>
+          <span>Health Score (64 Watch, Capped from 72), Users &amp; Pendo Friction</span>
+          <span class="tag tag-amber">PENDO + GONG + SFDC</span>
         </div>
         <div class="panel-body">
+          <div class="kpi-row">
+            <div class="kpi-box"><div class="kpi-num cyan-txt">74</div><div class="kpi-lbl">Adoption (30% wt)<br>8/18 seats (44%) • 6 MAU</div></div>
+            <div class="kpi-box"><div class="kpi-num ok-txt">86</div><div class="kpi-lbl">Relationship (25% wt)<br>Mixed Gong Aug 11</div></div>
+            <div class="kpi-box"><div class="kpi-num warn-txt">61</div><div class="kpi-lbl">Commercial (25% wt)<br>ARR -29%</div></div>
+            <div class="kpi-box"><div class="kpi-num warn-txt">65</div><div class="kpi-lbl">Support (20% wt)<br>Cases 14 &rarr; 23 (6m)</div></div>
+          </div>
           <ul class="clean-list">
-            <li><b>Problem 1 (Reviews page showed 0):</b> Another customer reported the exact same bug on <b>June 11</b>—two months before Multi-Clinic Group reported it on <b>Aug 11</b>. Total wait from first report to Oct 28 fix was <b>139 days</b> (<b>78 days</b> for Multi-Clinic Group).</li>
-            <li><b>Code check on Dec 15:</b> Reviews page is fixed, but <b>38 other places in our codebase</b> still use the same location filter step without this fix!</li>
-            <li><b>Problem 2 (Slow pages):</b> August ticket <code>AI-895</code> is Done, but covers <b>only the AI page</b>. Meanwhile, 30-day production logs show Alex &amp; Maya hit <b>60 slow waits (&gt;10s)</b> on Listings across 6 days in Nov–Dec—peaking at <b>8 min 11 sec</b> on Nov 19 and <b>25 long waits in one evening</b> on Dec 2.</li>
-            <li><b>20-day blind spot:</b> Our logs recorded the Listings slowdown on <b>Nov 17</b>, 20 days before our first ticket naming Multi-Clinic Group (<b>Dec 7</b>). Fix went live <b>Dec 10</b> (now <b>1.2s max</b>), and I found no note that we told them.</li>
+            <li><b>Active users (9 total in 6m; 1 stopped in last 90d):</b> Alex (Director of Marketing) (54%, 15,256 90d events), Maya (Partnership Marketing Mgr) (33%, 8,381 90d events, filed 18 cases), SVP Marketing SVP (2%, checks in most days), Agency User agency (7%, declining since Sep), Digital Strategist strategist (3%, on calls), New Team User (1%, new in Nov).</li>
+            <li><b>All 4 Pendo Friction Signals (6m):</b> <span class="tag tag-red">69 rage clicks</span> <span class="tag tag-amber">2,125 dead clicks</span> <span class="tag tag-blue">176 U-turns</span> <span class="tag tag-purple">4 error clicks</span> (only 4 error clicks = silent bugs!).</li>
           </ul>
         </div>
       </div>
 
       <div class="panel-card">
         <div class="panel-head">
-          <span>If I Were the Customer (Role Reversal)</span>
-          <span class="tag tag-amber">ALEX &amp; MAYA'S SEAT</span>
+          <span>Contract History, Stakeholders &amp; 57 Support Cases by Topic</span>
+          <span class="tag tag-purple">COMMERCIAL &amp; SUPPORT</span>
         </div>
         <div class="panel-body">
-          <p style="margin-top:0;"><b style="color:var(--vib-coral);">What this cost me:</b> Two of us run 447 clinics. Every morning I refreshed 2–3 times just to get hospital numbers for Hospital Partner. I spent a 32-min call recording my browser for your engineers. On Nov 19 I waited over 8 minutes for one page. I stopped reporting every bug because I don't have the time.</p>
-          <p><b style="color:var(--vib-green);">What rebuilds my trust:</b> (1) Tell me about a problem <i>before</i> I tell you. (2) Show me how fast my own pages open now in writing. (3) Give me one clear owner's name I can call.</p>
-          <table class="sys-table" style="margin-top:8px;">
-            <thead><tr><th>If we say this...</th><th>The customer will answer...</th></tr></thead>
-            <tbody>
-              <tr><td>"We replied in 2.2 hours."</td><td>"A fast reply is not a fix. I waited 78 days."</td></tr>
-              <tr><td>"We fixed slowness in October."</td><td>"Then why did I wait 8 minutes on Nov 19 and 2.5 mins on Dec 8?"</td></tr>
-              <tr><td>"You renewed, so you're happy."</td><td>"I renewed at 29% less—and I can leave in 2028."</td></tr>
-              <tr><td>"Send us a browser recording."</td><td>"You have my account. Check your own logs."</td></tr>
-            </tbody>
-          </table>
+          <ul class="clean-list">
+            <li><b>Contract Trajectory:</b> 2023 new logo won vs Competitor S (<code>Initial ARR</code>) &rarr; Aug 2025 get-well renewal (<code>Prior ARR</code> while evaluating Competitor Y, Competitor S, Competitor B) &rarr; Aug 28, 2026 early 2-yr renewal (Oct 1, 2026–Sep 30, 2028) at <code>Discounted ARR</code> (<code>HC-BUNDLE-26</code> 447 clinic licenses + 7,375 managed responses; <b>no auto-renewal</b>, <b>7% uplift</b>, wants <b>45–60d license true-ups</b>, Stage 3 2028 opp <code>Target ARR</code>).</li>
+            <li><b>Key Stakeholders:</b> Economic Buyer <b>Chief Growth Officer</b> (CGO — signing authority, <i>not seen on recorded calls</i>), Executive Sponsor <b>SVP Marketing</b> (SVP), AE <b>Account Executive</b>, departed CSM <b>Former CSM</b> (filed 25/57 cases, last call Nov 5), incoming CSM <b>Incoming CSM</b>. Salesforce Risk still says <code>Low</code>!</li>
+            <li><b>57 Cases (+28 Managed Tasks; 10 escalated, 5 to leadership; 4 of 49 replies &gt;1d):</b> Listings/sync <b>22</b>, Reviews <b>9</b>, Other <b>9</b>, Performance <b>7</b>, Surveys/alerts <b>3</b>, Reporting <b>3</b>, Login/SSO <b>2</b>, Social <b>1</b>, Pages/widgets <b>1</b>.</li>
+          </ul>
         </div>
       </div>
     </div>
 
+    <!-- All 4 Role Reversal Seats from Day 1 Packet -->
     <div class="panel-card">
       <div class="panel-head">
-        <span>Say These Numbers Carefully (Fact-Checked Precision)</span>
-        <span class="tag tag-purple">DATA ACCURACY CHECK</span>
+        <span>All 4 Role-Reversal Seats (From Day 1 Packet) + Customer Pushback Table</span>
+        <span class="tag tag-green">ROLE REVERSAL COMPLETE</span>
       </div>
-      <div class="table-scroll">
+      <div class="panel-body">
+        <div class="grid-4">
+          <div class="gloss-item">
+            <div class="gloss-term" style="color:var(--vib-orange);">1. Dev &rarr; Customer / CSM</div>
+            <div class="gloss-def"><b>Cost &amp; Trust:</b> Two of us run 447 clinics. Refreshed 2–3x every morning, spent 32m recording browser, waited 8m 11s on Nov 19, stopped reporting bugs. <b>Proof needed:</b> Tell me before I tell you, prove load speed on my account in writing, give me one owner's name.</div>
+          </div>
+          <div class="gloss-item">
+            <div class="gloss-term" style="color:var(--vib-amber);">2. QA &rarr; PM or CSM</div>
+            <div class="gloss-def"><b>What's Essential vs Waits:</b> Essential = zero silent review drops, accurate hospital partner counts, sub-10s multi-clinic loads. Cosmetic/low-use modules wait. Gate via automated 400+-clinic profile &amp; live alerts, not manual release holds.</div>
+          </div>
+          <div class="gloss-item">
+            <div class="gloss-term" style="color:var(--vib-cyan);">3. Support &rarr; Eng Triage Owner</div>
+            <div class="gloss-def"><b>Safe Fix at Scale:</b> Stop burning cycles on 8 failed manual repros. Fix shared filter contract once for all 38 files, isolate batch pools from interactive users, trip credential circuit breakers, and alert on &gt;20s / 0-count anomalies.</div>
+          </div>
+          <div class="gloss-item">
+            <div class="gloss-term" style="color:var(--vib-purple);">4. PM/CSM &rarr; Support Lead</div>
+            <div class="gloss-def"><b>First-Contact Resolution Needs:</b> Agents reply in 2.2h—they aren't slow, they lack visibility! Give a 1-click "Report this page" button, live cross-domain trace IDs, cross-tenant symptom matching, active CSM name, and no auto-close on escalations.</div>
+          </div>
+        </div>
         <table class="sys-table">
-          <thead><tr><th>What people casually say</th><th>What is strictly accurate</th></tr></thead>
+          <thead><tr><th>If we tell the customer...</th><th>The customer will answer...</th></tr></thead>
           <tbody>
-            <tr><td>"Two people do 96% of activity."</td><td>True for the <b>last 90 days</b>. Over 6 months, Alex (54%) + Maya (33%) = <b>87%</b>.</td></tr>
-            <tr><td>"Fixing 0 reviews took 78 days."</td><td><b>78 days</b> for Multi-Clinic Group (Aug 11–Oct 28), <b>139 days</b> from first customer report (Jun 11–Oct 28).</td></tr>
-            <tr><td>"Slow-page case is open 119 days."</td><td>119 days as of <b>Dec 7</b> pull. By Dec 15, if still open, it is <b>127 days</b>.</td></tr>
-            <tr><td>"CSM opened half the cases."</td><td>Former CSM opened <b>25 of 57 cases = 44%</b> (Maya opened 18).</td></tr>
-            <tr><td>"Latency is fixed (AI-895)."</td><td><code>AI-895</code> only fixed the <b>AI page</b> (Oct 1). Listings slowness was fixed separately on <b>Dec 10</b> (<code>LST-8406</code>).</td></tr>
-            <tr><td>"They dropped 1 product (Page 1)."</td><td>Page 5 explicitly says <b>no products were dropped</b> (repackaged into HLS bundle). Better not to claim a product drop.</td></tr>
-            <tr><td>"First reply is 2.2 hours."</td><td>Measured on <b>49 of the 57</b> cases.</td></tr>
+            <tr><td>"We replied in 2.2 hours."</td><td>"A fast reply is not a fix. I waited 78 days."</td></tr>
+            <tr><td>"We fixed slowness in October."</td><td>"I found no written note—and on Nov 19 I waited 8 minutes, and on Dec 8 over 2.5 minutes."</td></tr>
+            <tr><td>"You renewed, so you must be happy."</td><td>"I renewed at a 29% lower price, and I can leave in 2028."</td></tr>
+            <tr><td>"Please send us a browser recording."</td><td>"You have my account. Check your own logs."</td></tr>
           </tbody>
         </table>
+      </div>
+    </div>
+
+    <div class="grid-2">
+      <div class="panel-card">
+        <div class="panel-head">
+          <span>What I Learned as a Developer (Personal Takeaways)</span>
+          <span class="tag tag-blue">DEVELOPER MINDSET</span>
+        </div>
+        <div class="panel-body">
+          <ul class="clean-list">
+            <li><b>An empty page can look like a correct page:</b> Returning <code>HTTP 200 OK</code> with <code>total: 0</code> kept every 5xx dashboard green while breaking morning reports.</li>
+            <li><b>"Done" in Jira does not mean the customer is happy:</b> Until Salesforce updates and the customer confirms on their own login, the loop is still open.</li>
+            <li><b>If I cannot reproduce a bug, it can still be real:</b> System Admin impersonation via Agency Tools skipped the user's saved <code>filterDefinitionID</code> and entry route.</li>
+            <li><b>Check our own logs before asking the customer:</b> Production logs already held the Nov 17 slow waits 20 days before any ticket named them.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="panel-card">
+        <div class="panel-head">
+          <span>Say These Numbers Carefully (Fact-Checked Precision)</span>
+          <span class="tag tag-purple">DATA ACCURACY</span>
+        </div>
+        <div class="table-scroll">
+          <table class="sys-table">
+            <thead><tr><th>What people casually say</th><th>What is strictly accurate</th></tr></thead>
+            <tbody>
+              <tr><td>"Two people do 96% of activity."</td><td>True for <b>90 days</b>; over 6 months it is <b>87%</b> (54% + 33%).</td></tr>
+              <tr><td>"0 reviews took 78 days."</td><td><b>78d</b> for this customer; <b>139d</b> from June 11 first report.</td></tr>
+              <tr><td>"Open 119 days / CSM filed half."</td><td>119d on Dec 7 (<b>127d</b> by Dec 15). CSM filed 25/57 = <b>44%</b>.</td></tr>
+              <tr><td>"Latency fixed in Oct / 1 product dropped."</td><td><code>AI-895</code> fixed AI page only (Listings fixed Dec 10). Page 5 says <b>no products dropped</b>; 2.2h reply measured on 49/57 cases.</td></tr>
+            </tbody>
+          </table>
+        </div>
       </div>
     </div>
   </section>
@@ -723,7 +797,7 @@
     <div class="banner-strip">
       <div>
         <h2>Problem 1: Why the Reviews Page Showed 0 — Ticket REV-5819 &amp; FILT-4113</h2>
-        <p>First reported by another customer on June 11; reported by Multi-Clinic Group on Aug 11; live fix shipped Oct 28 (139 days total).</p>
+        <p>First reported by Peer Tenant A on June 11; reported by Multi-Clinic Group on Aug 11; live fix shipped Oct 28 (139 days total).</p>
       </div>
       <span class="tag tag-red">38 OTHER FILES STILL UNTESTED</span>
     </div>
@@ -731,7 +805,7 @@
     <div class="panel-card">
       <div class="panel-head">
         <span>Where the 139 Days Went (June 11 &rarr; October 28)</span>
-        <span class="tag tag-amber">49 DAYS STUCK BETWEEN TWO TEAMS</span>
+        <span class="tag tag-amber">49 DAYS WAITING BETWEEN TWO TEAMS</span>
       </div>
       <div class="panel-body">
         <div class="seg-bar">
@@ -741,7 +815,7 @@
           <div class="seg" style="width:35.2%;background:#00e676;">49d (Sep 9 &rarr; Oct 28)<br><span style="font-weight:600;font-size:10px;">Fix &amp; release live</span></div>
         </div>
         <div style="font-size:12.5px;color:var(--text-muted);margin-top:6px;">
-          • <b>8 times in 76 days</b> the ticket says "could not reproduce" because Support's fresh login worked fine and HTTP showed no error.<br>
+          • <b>8 times in 76 days</b> the ticket says "could not reproduce": Support impersonating System Admin via Agency Tools skipped the user's saved <code>filterDefinitionID</code> and dashboard entry route, and HTTP returned <code>200 OK</code>.<br>
           • <b>The answer was already in a June 25 browser recording</b>. We read it from there on <b>Sep 9 (76 days later)</b>.
         </div>
       </div>
@@ -750,20 +824,20 @@
     <div class="grid-2">
       <div class="panel-card">
         <div class="panel-head">
-          <span>Root Cause in Code: The Empty Location Filter <code>[]</code> Trap</span>
+          <span>Root Cause in Code: Core Filter <code>location.values: []</code> Contract Mismatch</span>
           <span class="tag tag-blue">REV-5819 / FILT-4113</span>
         </div>
         <div class="panel-body">
-          <p style="margin-top:0;">When a user selects <b>All Locations</b>, the location filter box can send an <b>empty list <code>[]</code></b>:</p>
+          <p style="margin-top:0;">When a user selects <b>All Locations</b>, Core Filters can send <code>location.values: []</code> (an empty list)—and Reviews Engineering didn't know that contract for ~3 months:</p>
           <div style="background:var(--bg-terminal);border:1px solid var(--border-matte);border-radius:8px;padding:12px;margin-bottom:10px;">
             <div style="margin-bottom:8px;padding:8px;border-left:3px solid var(--vib-green);background:rgba(0,230,118,0.1);">
-              <b style="color:var(--vib-green);">One part of our system:</b> Reads empty list <code>[]</code> as <b>ALL locations</b> &rarr; returns <b>573 reviews</b> (correct).
+              <b style="color:var(--vib-green);">Core / Other Services:</b> Read empty list <code>[]</code> as <b>ALL locations</b> &rarr; returns <b>573 reviews</b> (correct).
             </div>
             <div style="padding:8px;border-left:3px solid var(--vib-coral);background:rgba(255,71,87,0.12);">
-              <b style="color:var(--vib-coral);">The Reviews page:</b> Read empty list <code>[]</code> as <b>NO locations</b> &rarr; showed <b>0 reviews</b> (with HTTP 200, zero error!).
+              <b style="color:var(--vib-coral);">The Reviews Page:</b> Read empty list <code>[]</code> as <b>NO locations</b> &rarr; returned <code>200 OK</code> with <b>0 reviews</b>!
             </div>
           </div>
-          <p style="margin:0;color:var(--text-muted);font-size:12.5px;">Maya saw <code>0</code> first thing every morning, and had to refresh 2–3 times to see the real number.</p>
+          <p style="margin:0;color:var(--text-muted);font-size:12.5px;">Maya saw <code>0</code> first thing every morning before hospital reports, and had to refresh 2–3 times to see the real number.</p>
         </div>
       </div>
 
@@ -779,7 +853,7 @@
           </div>
           <ul class="clean-list">
             <li>Searching our codebase on Dec 15 shows <b>38 other files</b> still use that shared filter step without the empty-list fix.</li>
-            <li><code>REV-5819</code> notes that other modules like <b>Surveys</b> can hit the exact same <code>0</code> count if the location filter clears.</li>
+            <li><code>REV-5819</code> notes that other pages like <b>Surveys</b> can show the exact same <code>0</code> count if the location filter clears.</li>
             <li>In our own <b>Actions team</b>, <code>FILT-4827</code> (Actions location filter) had code changed on Oct 21, yet the Jira ticket is still sitting in <code>To-do</code>!</li>
           </ul>
         </div>
@@ -788,20 +862,20 @@
   </section>
 
   <!-- =====================================================================
-       TAB 3: PROBLEM 2 — SLOW PAGES & PROD LOGS (#logs)
+       TAB 3: PROBLEM 2 — SLOW PAGES, PROD LOGS & CREDENTIAL RETRY STORMS (#logs)
        ===================================================================== -->
   <section id="logs" class="tab-panel">
     <div class="banner-strip">
       <div>
-        <h2>Problem 2: Slow Pages — 30 Days of Real Production Logs (Nov 15 – Dec 14)</h2>
-        <p>August ticket AI-895 only fixed the AI page. In Nov–Dec, Alex &amp; Maya hit 60 waits &gt;10s (29 over 1 min) on the Listings page!</p>
+        <h2>Problem 2: Multi-Minute Latency, 30-Day Prod Logs &amp; Retry Storms</h2>
+        <p>Three separate bottlenecks compounded: shared Thrift pool starvation (LST-8406), 421/470 broken credential retry loops, and unlogged sync AI/tenant calls.</p>
       </div>
-      <span class="tag tag-green">LST-8406 FIXED DEC 10 &rarr; NOW 1.2s MAX</span>
+      <span class="tag tag-green">LISTINGS FIXED DEC 10 (1.2s) • CORE/AI GAPS REMAIN</span>
     </div>
 
     <div class="panel-card">
       <div class="panel-head">
-        <span>Longest Wait Per Slow Day on Customer's Listings Page (Production Logs)</span>
+        <span>Longest Wait Per Slow Day on Listings Page (Prod Logs: Nov 15 – Dec 14 Window)</span>
         <span class="tag tag-amber">60 LONG WAITS (&gt;10s) • 29 OVER 1 MIN</span>
       </div>
       <div class="panel-body">
@@ -838,21 +912,21 @@
           <div class="log-bar-val bad-txt">5m 14s</div>
           <div class="log-bar-note">25 waits in one evening! (13 &gt;1m) + 5m timeout error</div>
         </div>
-        <div class="log-bar-row" title="1 wait — First ticket naming Multi-Clinic Group (20d after Nov 17)">
+        <div class="log-bar-row" title="1 wait (/mappings stall) — First ticket naming Multi-Clinic Group (20d after Nov 17)">
           <div class="log-bar-day">Dec 7</div>
           <div class="log-bar-track">
             <div class="bar-fill warn" style="width:6%;"></div>
           </div>
-          <div class="log-bar-val bad-txt">28s</div>
-          <div class="log-bar-note">1 wait — First ticket naming Multi-Clinic Group (20d after Nov 17)</div>
+          <div class="log-bar-val bad-txt">27.7s</div>
+          <div class="log-bar-note">1 wait (/mappings stall) — First ticket naming Multi-Clinic Group (20d after Nov 17)</div>
         </div>
-        <div class="log-bar-row" title="20 waits &gt;10s (8 &gt;1m) + Reviews hit 99s">
+        <div class="log-bar-row" title="20 waits (11:00–15:50 ET, 8 &gt;1m) + JS ReferenceError + Reviews 99s">
           <div class="log-bar-day">Dec 8</div>
           <div class="log-bar-track">
             <div class="bar-fill warn" style="width:31%;"></div>
           </div>
           <div class="log-bar-val bad-txt">2m 33s</div>
-          <div class="log-bar-note">20 waits &gt;10s (8 &gt;1m) + Reviews hit 99s</div>
+          <div class="log-bar-note">20 waits (11:00–15:50 ET, 8 &gt;1m) + JS ReferenceError + Reviews 99s</div>
         </div>
         <div class="log-bar-row" title="LST-8406 Fix Live! Slowest of 29 calls = 1.2 sec">
           <div class="log-bar-day">Dec 10+</div>
@@ -863,42 +937,59 @@
           <div class="log-bar-note">LST-8406 Fix Live! Slowest of 29 calls = 1.2 sec</div>
         </div>
         <div style="margin-top:10px;font-size:12px;color:var(--text-muted);">
-          • Two page loads ended in hard errors after 5 minutes (one on Nov 19, one on Dec 2). Verified on Alex &amp; Maya's real logins (not internal staff).<br>
-          • <b>20-day gap:</b> Logs showed the issue on <b>Nov 17</b>; another customer reported it Nov 27 (<code>LST-8373</code>); first ticket naming Multi-Clinic Group came <b>Dec 7</b>.
+          • Logs go back 30 days to <b>Nov 15</b> (older waits cannot be inspected). Two page loads ended in hard errors after 5 minutes (Nov 19 &amp; Dec 2).<br>
+          • On <b>Dec 8</b> (11:00–15:50 ET), alongside 20 slow waits, Maya's login also hit an unhandled frontend <code>ReferenceError: ctrl is not defined</code> freezing the <code>$q.all()</code> spinner!<br>
+          • <b>20-day gap:</b> Logs showed it <b>Nov 17</b>; another customer reported <code>LST-8373</code> on Nov 27; first ticket naming Multi-Clinic Group came <b>Dec 7</b>. Fixed Dec 10 (<code>1.2s</code> max across 29 calls), and I found no note that we told them.
         </div>
       </div>
     </div>
 
-    <div class="grid-2">
+    <div class="grid-3">
       <div class="panel-card">
         <div class="panel-head">
-          <span>Why Was Listings Taking Up to 8 Minutes? (Jira LST-8406)</span>
-          <span class="tag tag-red">ALL 80 CALLER SPOTS BLOCKED</span>
+          <span>1. Shared Thrift Pool Starvation (LST-8406)</span>
+          <span class="tag tag-red">80 SPOTS HELD BY BATCH</span>
         </div>
         <div class="panel-body">
           <div class="kpi-row">
-            <div class="kpi-box"><div class="kpi-num cyan-txt">80</div><div class="kpi-lbl">Max Concurrent Caller Spots</div></div>
-            <div class="kpi-box"><div class="kpi-num bad-txt">98%</div><div class="kpi-lbl">Calls From Background Jobs</div></div>
-            <div class="kpi-box"><div class="kpi-num warn-txt">16%</div><div class="kpi-lbl">Calls From Our Ticket Service!</div></div>
+            <div class="kpi-box"><div class="kpi-num cyan-txt">80</div><div class="kpi-lbl">Max Caller Spots</div></div>
+            <div class="kpi-box"><div class="kpi-num bad-txt">98%</div><div class="kpi-lbl">Background Jobs</div></div>
+            <div class="kpi-box"><div class="kpi-num warn-txt">16%</div><div class="kpi-lbl">Our Ticket Svc!</div></div>
           </div>
           <ul class="clean-list">
-            <li>The Listings page pulls data from an internal service capped at <b>80 concurrent callers</b>.</li>
-            <li>Background jobs (no human waiting!) were consuming ~98 of every 100 calls and holding all 80 spots, forcing Alex &amp; Maya to wait in queue up to <b>8 min 11 sec</b>.</li>
-            <li>After the <b>Dec 10</b> fix (<code>LST-8406</code>), the slowest of 29 Listings calls on Multi-Clinic Group took <b>1.2 seconds</b>. I found no note that we told them.</li>
+            <li><code>listings-mapping-svc</code> Thrift pool has 80 spots; ~98% batch traffic saturated all 80 spots (stalling <code>/mappings</code> up to <code>453.8s</code> while still returning <code>200 OK</code>).</li>
+            <li>Patched Dec 10 for Listings, <b>but other shared Thrift/Mongo services remain unaudited</b>.</li>
           </ul>
         </div>
       </div>
 
       <div class="panel-card">
         <div class="panel-head">
-          <span>What Happened to the August Slowness Cases? (AI-895 &amp; AI-842)</span>
-          <span class="tag tag-amber">JIRA DONE vs SFDC OPEN 119+ DAYS</span>
+          <span>2. Credential Retry Loops (421 + 470 Profiles)</span>
+          <span class="tag tag-amber">ENDLESS BACKEND RETRIES</span>
+        </div>
+        <div class="panel-body">
+          <div class="kpi-row">
+            <div class="kpi-box"><div class="kpi-num bad-txt">421</div><div class="kpi-lbl">Google Missing Creds</div></div>
+            <div class="kpi-box"><div class="kpi-num bad-txt">470</div><div class="kpi-lbl">Facebook Missing Creds</div></div>
+          </div>
+          <ul class="clean-list">
+            <li>891 disconnected social/listing profiles sit in the account with missing OAuth credentials.</li>
+            <li>Without a per-profile circuit breaker, backend servers run <b>endless auth retry loops</b> that degrade tenant response times and silently break directory sync.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="panel-card">
+        <div class="panel-head">
+          <span>3. AI Page &amp; Core Tenant APIs (AI-895 / LB Logs)</span>
+          <span class="tag tag-purple">TRACE ID: N/A &amp; &gt;10s APIs</span>
         </div>
         <div class="panel-body">
           <ul class="clean-list">
-            <li>In August they reported <b>2–3 min</b> page loads and <b>6+ min</b> hangs on the AI Location Presence page (cases <code>CS-94981</code> &amp; <code>CS-95407</code>).</li>
-            <li>Two separate Jira tickets were opened for the same AI page (<code>AI-895</code> and <code>AI-842</code>) and never linked; <code>AI-895</code> waited <b>7 days</b> for a developer.</li>
-            <li><code>AI-895</code> was marked live Oct 1 (~40s in QA), <b>but covers ONLY the AI page</b>—and moved Jira projects on Sep 3 (along with 9 other customer tickets), leaving Salesforce stuck on <code>IN DEV</code> with zero written customer sign-off.</li>
+            <li><b>AI Page (<code>AI-895</code> / unlinked <code>AI-842</code>):</b> Sync LLM calls hit Gemini JSON/max-token retries (6+ min hangs). Model fix cut QA avg to ~40s, <b>but cold starts stay synchronous and QA plan <code>AI-1275</code> is still To-do</b>.</li>
+            <li><b>Zero Insights Logs:</b> Searching <code>/ai-location-presence</code> on <code>insights.portal-demo.example</code> returned <b>0 GCP logs (<code>Trace ID: N/A</code>)</b> even during live Support repro!</li>
+            <li><b>Unfixed Core Endpoints:</b> GCP Load Balancer logs still show <code>/api/tenants/44701</code> &amp; <code>/users</code> taking <b>&gt;10s</b>.</li>
           </ul>
         </div>
       </div>
@@ -906,18 +997,18 @@
   </section>
 
   <!-- =====================================================================
-       TAB 4: WHERE THE INFO GOT STUCK (#broke)
+       TAB 4: WHERE THE INFO GOT STUCK & TEAM TEARDOWN BUCKETS (#broke)
        ===================================================================== -->
   <section id="broke" class="tab-panel">
     <div class="banner-strip">
       <div>
-        <h2>Where the Info Got Stuck: Who Knew What, When &amp; Every Broken Handoff</h2>
-        <p>Every team's local metric looked green while critical signals stalled at 6 handoff bridges.</p>
+        <h2>Where the Info Got Stuck: Broken Bridges, Team Buckets &amp; Full Timeline</h2>
+        <p>Every team's local dashboard looked green while critical signals stalled across 6 handoffs and 4 systemic buckets.</p>
       </div>
-      <span class="tag tag-red">6 BROKEN BRIDGES MAPPED</span>
+      <span class="tag tag-red">6 BROKEN BRIDGES + 4 ROOT-CAUSE BUCKETS</span>
     </div>
 
-    <!-- 6 Broken Bridges from live.html#broke -->
+    <!-- 6 Broken Bridges -->
     <div class="grid-3">
       <div class="bridge-card">
         <div class="bridge-Diagram">
@@ -925,7 +1016,7 @@
           <div class="bridge-gap">61 days<span class="x">&#10005;</span></div>
           <div class="bridge-node">Other<br>Customers</div>
         </div>
-        <div style="font-size:12.5px;color:#d4d4d8;">One customer told us on <b>June 11</b>. We had no step to check who else hit it before Multi-Clinic Group reported it <b>Aug 11</b>.</div>
+        <div style="font-size:12.5px;color:#d4d4d8;">Peer Tenant A told us <b>June 11</b>. Without cross-tenant symptom clustering, we didn't link Multi-Clinic Group &amp; Peer Tenant B up front.</div>
       </div>
 
       <div class="bridge-card">
@@ -934,7 +1025,7 @@
           <div class="bridge-gap">49 days<span class="x">&#10005;</span></div>
           <div class="bridge-node">Core<br>Team</div>
         </div>
-        <div style="font-size:12.5px;color:#d4d4d8;">Filter question (<code>FILT-4113</code>) waited <b>49 days</b> (Jul 8 &rarr; Aug 26) just to get a first reply between teams.</div>
+        <div style="font-size:12.5px;color:#d4d4d8;">Filter question (<code>FILT-4113</code>) waited <b>49 days</b> (Jul 8 &rarr; Aug 26) for a first reply (62d without a dev).</div>
       </div>
 
       <div class="bridge-card">
@@ -943,16 +1034,16 @@
           <div class="bridge-gap">76 days<span class="x">&#10005;</span></div>
           <div class="bridge-node">Root<br>Cause</div>
         </div>
-        <div style="font-size:12.5px;color:#d4d4d8;">We had the customer's browser recording on <b>June 25</b>, but only read the answer out of it on <b>Sep 9</b>.</div>
+        <div style="font-size:12.5px;color:#d4d4d8;">The June 25 HAR recording already held the answer; we read the cause from it on <b>Sep 9</b>.</div>
       </div>
 
       <div class="bridge-card">
         <div class="bridge-Diagram">
-          <div class="bridge-node">Our Prod<br>Logs</div>
-          <div class="bridge-gap">20 days<span class="x">&#10005;</span></div>
-          <div class="bridge-node">Our<br>People</div>
+          <div class="bridge-node">Prod Logs<br>&amp; Pendo</div>
+          <div class="bridge-gap">20d / Hidden<span class="x">&#10005;</span></div>
+          <div class="bridge-node">Support<br>&amp; CS</div>
         </div>
-        <div style="font-size:12.5px;color:#d4d4d8;">Slow Listings waits were in our logs on <b>Nov 17</b>. Nothing told anyone to look there until Dec 7.</div>
+        <div style="font-size:12.5px;color:#d4d4d8;">Logs had slow Listings on <b>Nov 17</b> (20d before Dec 7 ticket), and Pendo's 69 rage / 2,125 dead clicks never reached CS/Support.</div>
       </div>
 
       <div class="bridge-card">
@@ -961,7 +1052,7 @@
           <div class="bridge-gap">Out of sync<span class="x">&#10005;</span></div>
           <div class="bridge-node">Salesforce<br>(IN DEV)</div>
         </div>
-        <div style="font-size:12.5px;color:#d4d4d8;">After Sep 3 Jira project move (10 tickets incl. <code>AI-895</code>), Jira says <b>Done</b> while Salesforce stays open <b>119+ days</b>.</div>
+        <div style="font-size:12.5px;color:#d4d4d8;">After Sep 3 Jira project move (10 tickets incl. <code>AI-895</code>), Jira says <b>Done</b> while SFDC stays open <b>119+ days</b>.</div>
       </div>
 
       <div class="bridge-card">
@@ -970,7 +1061,35 @@
           <div class="bridge-gap">Not updated<span class="x">&#10005;</span></div>
           <div class="bridge-node">Incoming<br>CSM</div>
         </div>
-        <div style="font-size:12.5px;color:#d4d4d8;">Former CSM left after <b>Nov 5</b> (filed 25 of 57 cases). On <b>Dec 7</b>, Salesforce still listed him instead of Incoming CSM.</div>
+        <div style="font-size:12.5px;color:#d4d4d8;">Former CSM left after <b>Nov 5</b> (filed 25/57 cases). On <b>Dec 7</b>, Salesforce still listed him instead of Incoming CSM.</div>
+      </div>
+    </div>
+
+    <!-- Team Meeting Notes: 4 Systemic Buckets -->
+    <div class="panel-card">
+      <div class="panel-head">
+        <span>Team 3 Teardown Synthesis: 4 Systemic Friction Buckets (Meeting Notes)</span>
+        <span class="tag tag-purple">ROHIT + SAITEJA + KRISHNAD + SURESH</span>
+      </div>
+      <div class="panel-body">
+        <div class="grid-2" style="margin-bottom:0;">
+          <div class="gloss-item">
+            <div class="gloss-term" style="color:var(--vib-amber);">Bucket 1: Onboarding Friction &amp; Unchecked Setup Debt</div>
+            <div class="gloss-def">Opening ~1 new clinic/week manually left SFDC clinic count blank, <b>421 Google + 470 FB profiles missing credentials</b>, 22 listing cases (2 GBP suspensions, Apple Maps stripping names, slow Yelp rollout), and silent NativeSync/Drip misconfigs (<code>CONN-1784</code>).</div>
+          </div>
+          <div class="gloss-item">
+            <div class="gloss-term" style="color:var(--vib-coral);">Bucket 2: "Whose Side Is It On?" Perception Gap</div>
+            <div class="gloss-def">Opaque technical strings (<code>location is not enabled for send request</code>) and silent spinners hide whether an issue sits on the <b>customer's side</b> (expired OAuth / disabled clinic setting) or <b>our side</b>—making every hiccup feel like our platform is broken.</div>
+          </div>
+          <div class="gloss-item">
+            <div class="gloss-term" style="color:var(--vib-cyan);">Bucket 3: Internal Product-Behavior &amp; Docs Gap</div>
+            <div class="gloss-def">Support had to ask Eng if 6-min AI cold starts/monthly refreshes were normal (<code>AI-895 Q1–Q2</code>), didn't know generic categories slow AI lookups from &lt;30s to 6m, and Reviews didn't know Core Filter's <code>[] = All</code> rule.</div>
+          </div>
+          <div class="gloss-item">
+            <div class="gloss-term" style="color:var(--vib-green);">Bucket 4: Heavy CSM Dependence &amp; Loop-Closure Gap</div>
+            <div class="gloss-def">Account relied on heroic CSM manual filing (25/57 cases); when he left Nov 5, handoff stayed in private notes, urgent escalation <code>CS-10067</code> auto-closed itself, and fixes shipped without customer verification.</div>
+          </div>
+        </div>
       </div>
     </div>
 
@@ -982,8 +1101,8 @@
       </div>
       <div class="panel-body">
         <div class="lane-row">
-          <div class="lane-name" style="color:var(--vib-orange);">Another Customer</div>
-          <div class="lane-events"><span class="tag tag-amber">Jun 11: Reports 0 reviews first</span> &rarr; <span class="tag tag-red">Oct 7: Account paused before fix ships!</span></div>
+          <div class="lane-name" style="color:var(--vib-orange);">First Customer</div>
+          <div class="lane-events"><span class="tag tag-amber">Jun 11: Reports 0 reviews first</span> &rarr; <span class="tag tag-red">Oct 7: Account marked paused before fix ships</span></div>
         </div>
         <div class="lane-row">
           <div class="lane-name" style="color:var(--vib-orange);">Multi-Clinic Group</div>
@@ -1015,12 +1134,12 @@
           <table class="sys-table">
             <thead><tr><th>It looked fine to us...</th><th>But for the customer...</th></tr></thead>
             <tbody>
-              <tr><td>First reply in ~2.2 hours.</td><td>Had to record their own browser for us.</td></tr>
+              <tr><td>First reply in ~2.2 hours (on 49 cases).</td><td>Had to record their own browser for us.</td></tr>
               <tr><td>Median case closes in 1.1 days.</td><td>119-day open case isn't counted in closed median!</td></tr>
               <tr><td>REV-5819 said "Code complete" Aug 4.</td><td>Fix didn't reach them until Oct 28.</td></tr>
               <tr><td>QA test on Oct 23 found no issues.</td><td>QA tested on another account, not theirs.</td></tr>
               <tr><td>Signed for 2 more years in Aug.</td><td>Paid 29% less, evaluated Competitor B, no auto-renew.</td></tr>
-              <tr><td>Relationship score is 86.</td><td>Alex stopped reporting every bug.</td></tr>
+              <tr><td>Relationship score is 86 / SFDC Risk Low.</td><td>Alex stopped reporting every bug.</td></tr>
             </tbody>
           </table>
         </div>
@@ -1033,9 +1152,9 @@
         </div>
         <div class="panel-body">
           <p style="margin-top:0;"><b style="color:var(--vib-cyan);">1. Why did diagnosis depend on the customer?</b><br>
-          The server returned <code>OK, 0 reviews</code> (not an error), and the AI page wrote no logs Support could find (<code>AI-895</code>)—so the only proof lived in the customer's browser.</p>
+          Backend returned <code>200 OK, total: 0</code> (no 5xx error), and cross-domain Insights wrote <b>0 GCP logs (<code>Trace ID: N/A</code>)</b>—so the only proof lived in the customer's browser.</p>
           <p><b style="color:var(--vib-cyan);">2. What does Support see when a bug shows for one tenant?</b><br>
-          Support sees a working page because logging in as the customer starts fresh without their saved clicks/filters. Also, it wasn't just one tenant—two customers had it, and we failed to repro <b>8 times in 76 days</b>.</p>
+          Support sees a clean, fast page because System Admin impersonation via Agency Tools skips the user's saved <code>filterDefinitionID</code> and route. Also, multiple tenants hit it (Peer Tenant A &amp; Multi-Clinic Group), and we failed to repro <b>8 times in 76 days</b>.</p>
           <p style="margin-bottom:0;"><b style="color:var(--vib-cyan);">3. Who owns their open cases now?</b><br>
           On paper: Former CSM (the CSM who left). Incoming CSM joined in Nov, but Salesforce didn't show it on Dec 7. In Jira: nobody, because <code>AI-895</code> is marked Done.</p>
         </div>
@@ -1045,14 +1164,14 @@
     <!-- Full 18-Date Master Table -->
     <div class="panel-card">
       <div class="panel-head">
-        <span>Complete Chronology: All 18 Dates (June 11 &ndash; December 10, 2026)</span>
+        <span>Complete Chronology: All Key Dates (June 11 &ndash; December 10, 2026)</span>
         <span class="tag tag-blue">EVIDENCE TEARDOWN</span>
       </div>
       <div class="table-scroll">
         <table class="sys-table">
           <thead><tr><th>Date</th><th>What Happened</th><th>Who Knew</th><th>Where It Got Stuck</th></tr></thead>
           <tbody>
-            <tr><td class='mono' style='color:var(--vib-cyan);font-weight:700;white-space:nowrap;'>Jun 11</td><td>Another customer reports Reviews page showing 0 (REV-5819).</td><td style='color:var(--text-muted);'>Support, Reviews</td><td style='color:#ffdde1;'>No check to see which other customers hit this.</td></tr><tr><td class='mono' style='color:var(--vib-cyan);font-weight:700;white-space:nowrap;'>Jun 25</td><td>Browser recording from first customer added to ticket.</td><td style='color:var(--text-muted);'>Support, Reviews</td><td style='color:#ffdde1;'>The root cause was inside this file—not read until Sep 9 (76 days).</td></tr><tr><td class='mono' style='color:var(--vib-cyan);font-weight:700;white-space:nowrap;'>Jul 8</td><td>Reviews team asks Core team about location filter (FILT-4113).</td><td style='color:var(--text-muted);'>Reviews, Core</td><td style='color:#ffdde1;'>Waited 49 days for first reply (62 days with no developer).</td></tr><tr><td class='mono' style='color:var(--vib-cyan);font-weight:700;white-space:nowrap;'>Jul 30</td><td>Multi-Clinic Group raises platform bugs at Strategic Business Review.</td><td style='color:var(--text-muted);'>CSM, Leadership</td><td style='color:#ffdde1;'>Formal support cases only opened around Aug 10–11.</td></tr><tr><td class='mono' style='color:var(--vib-cyan);font-weight:700;white-space:nowrap;'>Aug 4</td><td>REV-5819 marked &#x27;Code complete&#x27;.</td><td style='color:var(--text-muted);'>Reviews team</td><td style='color:#ffdde1;'>Actual fix did not reach production until Oct 28.</td></tr><tr><td class='mono' style='color:var(--vib-cyan);font-weight:700;white-space:nowrap;'>Aug 10</td><td>Multi-Clinic Group opens cases CS-94981 &amp; CS-95407 for slow pages.</td><td style='color:var(--text-muted);'>Support, CSM</td><td style='color:#ffdde1;'>Still open in Salesforce on Dec 7 (119d; 127d by Dec 15).</td></tr><tr><td class='mono' style='color:var(--vib-cyan);font-weight:700;white-space:nowrap;'>Aug 11</td><td>Multi-Clinic Group shows 0 reviews live on 32-min call; two AI tickets created (AI-895, AI-842).</td><td style='color:var(--text-muted);'>CSM, TAM, Insights</td><td style='color:#ffdde1;'>Customer had to learn browser recording; AI-895 &amp; AI-842 never linked.</td></tr><tr><td class='mono' style='color:var(--vib-cyan);font-weight:700;white-space:nowrap;'>Aug 13</td><td>Support links Multi-Clinic Group (CS-95671) to June ticket REV-5819.</td><td style='color:var(--text-muted);'>Support, Reviews</td><td style='color:#ffdde1;'>Worked fast—linked in just 2 days.</td></tr><tr><td class='mono' style='color:var(--vib-cyan);font-weight:700;white-space:nowrap;'>Aug 26</td><td>Core team sends first reply on FILT-4113.</td><td style='color:var(--text-muted);'>Core, Reviews</td><td style='color:#ffdde1;'>Once engaged, root cause was found in 14 days.</td></tr><tr><td class='mono' style='color:var(--vib-cyan);font-weight:700;white-space:nowrap;'>Aug 28</td><td>First Eng answer on AI-895 (17d after ticket); Multi-Clinic Group signs 2-yr renewal (-29% price).</td><td style='color:var(--text-muted);'>Insights, Sales</td><td style='color:#ffdde1;'>Waited 7 days just to get a developer assigned.</td></tr><tr><td class='mono' style='color:var(--vib-cyan);font-weight:700;white-space:nowrap;'>Sep 3</td><td>AI-895 + 9 other customer tickets move to a new Jira project.</td><td style='color:var(--text-muted);'>Insights team</td><td style='color:#ffdde1;'>Salesforce stayed frozen on &#x27;IN DEV&#x27;.</td></tr><tr><td class='mono' style='color:var(--vib-cyan);font-weight:700;white-space:nowrap;'>Sep 9</td><td>Root cause found: empty filter [] read as ALL by one service, NONE by Reviews.</td><td style='color:var(--text-muted);'>Core, Reviews</td><td style='color:#ffdde1;'>Took another 49 days (7 weeks) to ship live.</td></tr><tr><td class='mono' style='color:var(--vib-cyan);font-weight:700;white-space:nowrap;'>Oct 1</td><td>AI page fix (AI-895) marked live (~40s in QA).</td><td style='color:var(--text-muted);'>Insights team</td><td style='color:#ffdde1;'>No load time verified on Multi-Clinic Group&#x27; own account; covers AI page only.</td></tr><tr><td class='mono' style='color:var(--vib-cyan);font-weight:700;white-space:nowrap;'>Oct 7</td><td>First customer&#x27;s account marked &#x27;paused&#x27; before fix shipped.</td><td style='color:var(--text-muted);'>Support, Reviews</td><td style='color:#ffdde1;'>Ticket does not record why.</td></tr><tr><td class='mono' style='color:var(--vib-cyan);font-weight:700;white-space:nowrap;'>Oct 23–28</td><td>QA tests REV-5819 on another account (Oct 23); 0-reviews fix goes live Oct 28.</td><td style='color:var(--text-muted);'>QA, Reviews</td><td style='color:#ffdde1;'>No customer confirmation recorded; 38 other files still use old filter step.</td></tr><tr><td class='mono' style='color:var(--vib-cyan);font-weight:700;white-space:nowrap;'>Nov 5</td><td>Former CSM&#x27;s last biweekly call before leaving company.</td><td style='color:var(--text-muted);'>CSM, Sales</td><td style='color:#ffdde1;'>Salesforce still listed old CSM on Dec 7.</td></tr><tr><td class='mono' style='color:var(--vib-cyan);font-weight:700;white-space:nowrap;'>Nov 17–Dec 2</td><td>Prod logs show Listings waits up to 4m 21s (Nov 17), 8m 11s (Nov 19), and 25 waits on Dec 2.</td><td style='color:var(--text-muted);'>Only our logs</td><td style='color:#ffdde1;'>Nothing alerted humans to check logs; Nov 27 another customer reported LST-8373.</td></tr><tr><td class='mono' style='color:var(--vib-cyan);font-weight:700;white-space:nowrap;'>Dec 7–10</td><td>First Listings ticket naming Multi-Clinic Group (Dec 7); 20 waits on Dec 8; LST-8406 fix live Dec 10.</td><td style='color:var(--text-muted);'>Support, Listings</td><td style='color:#ffdde1;'>Listings dropped to 1.2s max, but no note that anyone told Multi-Clinic Group!</td></tr>
+            <tr><td class='mono' style='color:var(--vib-cyan);font-weight:700;white-space:nowrap;'>Jun 11</td><td>Another customer (Peer Tenant A, TID 44702) reports Reviews page showing 0 (REV-5819).</td><td style='color:var(--text-muted);'>Support, Reviews</td><td style='color:#ffdde1;'>No cross-tenant check to see who else hit this.</td></tr><tr><td class='mono' style='color:var(--vib-cyan);font-weight:700;white-space:nowrap;'>Jun 25</td><td>Browser recording from first customer added to ticket.</td><td style='color:var(--text-muted);'>Support, Reviews</td><td style='color:#ffdde1;'>Root cause was inside this file; we read it from there on Sep 9 (76 days later).</td></tr><tr><td class='mono' style='color:var(--vib-cyan);font-weight:700;white-space:nowrap;'>Jul 8</td><td>Reviews team asks Core team about location filter (FILT-4113).</td><td style='color:var(--text-muted);'>Reviews, Core</td><td style='color:#ffdde1;'>Waited 49 days for first reply (62 days with no developer assigned).</td></tr><tr><td class='mono' style='color:var(--vib-cyan);font-weight:700;white-space:nowrap;'>Jul 14</td><td>Second Google listing suspension of 2026 opened (Case CS-89475).</td><td style='color:var(--text-muted);'>Managed Services, Support</td><td style='color:#ffdde1;'>Part of 22 listing cases + 421 Google / 470 Facebook profiles missing credentials.</td></tr><tr><td class='mono' style='color:var(--vib-cyan);font-weight:700;white-space:nowrap;'>Jul 30</td><td>Multi-Clinic Group raises platform bugs at 85-min Strategic Business Review.</td><td style='color:var(--text-muted);'>CSM, Leadership</td><td style='color:#ffdde1;'>Formal performance cases only opened around Aug 10–11.</td></tr><tr><td class='mono' style='color:var(--vib-cyan);font-weight:700;white-space:nowrap;'>Aug 4</td><td>REV-5819 status marked &#x27;Code complete&#x27;.</td><td style='color:var(--text-muted);'>Reviews team</td><td style='color:#ffdde1;'>Actual fix did not reach production until Oct 28.</td></tr><tr><td class='mono' style='color:var(--vib-cyan);font-weight:700;white-space:nowrap;'>Aug 10</td><td>Multi-Clinic Group opens cases CS-94981 &amp; CS-95407 for 2–3m &amp; 6+m slow pages.</td><td style='color:var(--text-muted);'>Support, CSM</td><td style='color:#ffdde1;'>Still open in Salesforce on Dec 7 (119d; 127d by Dec 15).</td></tr><tr><td class='mono' style='color:var(--vib-cyan);font-weight:700;white-space:nowrap;'>Aug 11</td><td>Multi-Clinic Group shows 0 reviews live on 32-min call; two AI tickets made (AI-895, AI-842).</td><td style='color:var(--text-muted);'>CSM, TAM, Insights</td><td style='color:#ffdde1;'>Customer had to capture HAR logs; AI-895 &amp; AI-842 never linked; 0 GCP logs on Insights.</td></tr><tr><td class='mono' style='color:var(--vib-cyan);font-weight:700;white-space:nowrap;'>Aug 13</td><td>Support links Multi-Clinic Group (CS-95671) to June ticket REV-5819.</td><td style='color:var(--text-muted);'>Support, Reviews</td><td style='color:#ffdde1;'>Worked well—linked in just 2 days.</td></tr><tr><td class='mono' style='color:var(--vib-cyan);font-weight:700;white-space:nowrap;'>Aug 26</td><td>Core team sends first reply on FILT-4113.</td><td style='color:var(--text-muted);'>Core, Reviews</td><td style='color:#ffdde1;'>Once engaged, root cause was found in 14 days.</td></tr><tr><td class='mono' style='color:var(--vib-cyan);font-weight:700;white-space:nowrap;'>Aug 28</td><td>First Eng answer on AI-895 (17d after ticket); Multi-Clinic Group signs 2-yr renewal (-29% price).</td><td style='color:var(--text-muted);'>Insights, Sales</td><td style='color:#ffdde1;'>AI-895 waited 7 days just to get a developer.</td></tr><tr><td class='mono' style='color:var(--vib-cyan);font-weight:700;white-space:nowrap;'>Sep 1–3</td><td>Sep 1 review drop escalated (CS-10067 -&gt; auto-closed!); Sep 3 AI-895 + 9 tickets move project.</td><td style='color:var(--text-muted);'>Support, Insights</td><td style='color:#ffdde1;'>Urgent escalation auto-closed itself; Salesforce stayed stuck on &#x27;IN DEV&#x27;.</td></tr><tr><td class='mono' style='color:var(--vib-cyan);font-weight:700;white-space:nowrap;'>Sep 9</td><td>Root cause read: Core Filter sends location.values: [] for All; Reviews read [] as None.</td><td style='color:var(--text-muted);'>Core, Reviews</td><td style='color:#ffdde1;'>Took another 49 days (7 weeks) to go live.</td></tr><tr><td class='mono' style='color:var(--vib-cyan);font-weight:700;white-space:nowrap;'>Oct 1</td><td>AI page fix (AI-895) marked live (~40s in QA; cold starts still synchronous).</td><td style='color:var(--text-muted);'>Insights team</td><td style='color:#ffdde1;'>QA test plan AI-1275 still To-do; /api/tenants/44701 &amp; /users still &gt;10s in LB logs.</td></tr><tr><td class='mono' style='color:var(--vib-cyan);font-weight:700;white-space:nowrap;'>Oct 7</td><td>First customer&#x27;s account marked &#x27;paused&#x27; before 0-reviews fix shipped.</td><td style='color:var(--text-muted);'>Support, Reviews</td><td style='color:#ffdde1;'>Ticket does not record why.</td></tr><tr><td class='mono' style='color:var(--vib-cyan);font-weight:700;white-space:nowrap;'>Oct 23–28</td><td>QA tests REV-5819 on another account (Oct 23); 0-reviews fix goes live Oct 28.</td><td style='color:var(--text-muted);'>QA, Reviews</td><td style='color:#ffdde1;'>I found no note of customer confirmation; 38 other files still use old filter step.</td></tr><tr><td class='mono' style='color:var(--vib-cyan);font-weight:700;white-space:nowrap;'>Nov 5</td><td>Former CSM&#x27;s last biweekly call before leaving Reputation (filed 25 of 57 cases).</td><td style='color:var(--text-muted);'>CSM, Sales</td><td style='color:#ffdde1;'>Incoming CSM introduced in Nov (only in CS Director&#x27;s notes); Salesforce still listed Former CSM on Dec 7.</td></tr><tr><td class='mono' style='color:var(--vib-cyan);font-weight:700;white-space:nowrap;'>Nov 17–Dec 10</td><td>Logs show Listings waits up to 8m 11s (Nov 19), 25 waits (Dec 2), 20 waits + JS error (Dec 8); fixed Dec 10.</td><td style='color:var(--text-muted);'>Logs -&gt; Listings</td><td style='color:#ffdde1;'>20-day gap before Dec 7 ticket; LST-8406 dropped calls to 1.2s max, no note we told customer.</td></tr>
           </tbody>
         </table>
       </div>
@@ -1062,19 +1181,18 @@
     <div class="panel-card">
       <div class="panel-head">
         <span>All Jira Tickets &amp; Salesforce Cases Checked</span>
-        <span class="tag tag-purple">SYSTEM AUDIT</span>
+        <span class="tag tag-purple">COMPLETE TICKET INDEX</span>
       </div>
       <div class="table-scroll">
         <table class="sys-table">
           <thead><tr><th>Ticket / Case</th><th>What It Covers</th><th>Current Real Status</th></tr></thead>
           <tbody>
             <tr><td class="mono"><b>REV-5819</b> / Case <b>CS-95671</b></td><td>Reviews page shows 0 until refreshed</td><td>Live since Oct 28 (139d total / 78d Multi-Clinic Group); 38 other code files still use old filter step.</td></tr>
-            <tr><td class="mono"><b>FILT-4113</b></td><td>Reviews &rarr; Core team question on empty filter</td><td>Waited 49d for first reply (Aug 26); cause found Sep 9.</td></tr>
-            <tr><td class="mono"><b>AI-895</b> &amp; <b>AI-842</b> / Cases <b>CS-94981</b>, <b>CS-95407</b></td><td>Slow AI page (6+ mins) &amp; 2–3m loads</td><td>AI-895 Done Oct 1 (AI page only; AI-842 unlinked); SFDC cases still open IN DEV on Dec 7 (119d).</td></tr>
-            <tr><td class="mono"><b>AI-391..896 (10 moved tickets)</b></td><td>10 customer tickets moved to new Jira project on Sep 3</td><td>Changed status after project move—all 10 need Salesforce sync verification.</td></tr>
-            <tr><td class="mono"><b>LST-8406</b>, <b>LST-8373</b>, <b>LST-7997</b></td><td>Slow Listings page (up to 8m 11s; 80 spots held by bg jobs)</td><td>LST-8373 reported Nov 27 by another customer; LST-8406 fixed Dec 10 (now 1.2s max).</td></tr>
-            <tr><td class="mono"><b>FILT-4827</b></td><td>Location filter on our Actions pages</td><td>Code changed Oct 21, but ticket is still sitting in <code>To-do</code>.</td></tr>
-            <tr><td class="mono">Cases <b>CS-47153</b> &amp; <b>CS-10067</b></td><td>Silent review request drops (Dec '25 &amp; Sep '26)</td><td>Both escalated to leadership; CS-10067 auto-closed by itself!</td></tr>
+            <tr><td class="mono"><b>FILT-4113</b> &amp; <b>FILT-4827</b></td><td>Core empty-filter contract &amp; Actions filter ticket</td><td>FILT-4113 waited 49d for reply; FILT-4827 code changed Oct 21, ticket still <code>To-do</code>.</td></tr>
+            <tr><td class="mono"><b>AI-895</b>, <b>AI-842</b>, <b>AI-1275</b> / Cases <b>CS-94981</b>, <b>CS-95407</b></td><td>Slow AI page (6+ mins), QA plan &amp; 2–3m loads</td><td>AI-895 Done Oct 1 (AI page only; AI-842 unlinked; QA plan AI-1275 still To-do); SFDC open 119d.</td></tr>
+            <tr><td class="mono"><b>AI-391..896 (10 moved tickets)</b></td><td>10 customer tickets moved to new Jira project on Sep 3</td><td>Changed status after project move—compare all 10 against Salesforce.</td></tr>
+            <tr><td class="mono"><b>LST-8406</b>, <b>LST-8373</b>, <b>LST-7997</b></td><td>Slow Listings page (80 spots held by batch + JS error)</td><td>LST-8373 reported Nov 27; LST-8406 fixed Dec 10 (now 1.2s max).</td></tr>
+            <tr><td class="mono"><b>CONN-1784</b> &amp; <b>SETUP-5033</b> / Cases <b>CS-47153</b>, <b>CS-10067</b>, <b>CS-89475</b></td><td>Silent review drops, opaque setup strings, 2nd Google suspension &amp; INT-101523</td><td>CS-10067 urgent escalation auto-closed itself; LegacySync &rarr; NativeSync &amp; 421/470 cred gaps open.</td></tr>
           </tbody>
         </table>
       </div>
@@ -1082,7 +1200,7 @@
   </section>
 
   <!-- =====================================================================
-       TAB 5: 1-PAGE INTERVENTION PLAN & ALL TEAM SUGGESTIONS (#plan)
+       TAB 5: 1-PAGE PLAN, TEAM SOLUTION FRAMEWORKS & GLOSSARY (#plan)
        ===================================================================== -->
   <section id="plan" class="tab-panel">
     <!-- Printable Read-Only One-Page Intervention Sheet -->
@@ -1091,7 +1209,7 @@
         <div>
           <div class="kicker">UC01: Customer Issues and Repeat Friction • Team 3 (Tuesday, Dec 15, 2026)</div>
           <h1>We Find It Before the Customer Tells Us</h1>
-          <p class="sub">Multi-Clinic Group (447 Clinics | Health 64 Watch | 29% Lower ARR, -29% Renewal)</p>
+          <p class="sub">Multi-Clinic Group (447 Clinics | Health 64 Watch | 29% Lower Renewal ARR)</p>
         </div>
         <div class="meta-pills">
           <div><span class="pill">Health 64 • Watch</span></div>
@@ -1122,7 +1240,7 @@
             <div class="field-title">3. Who Does It &amp; Stops</div>
             <div class="field-hint">Zero new hires, zero overtime</div>
           </td>
-          <td class="value-cell">- Engineer: Sets up Alert 1 &amp; Alert 2. Stops trying again and again to reproduce tenant bugs manually (8 failed tries in 76 days on REV-5819).<br>- Support Lead: Reviews morning alerts &amp; assigns 1 owner. Stops asking customers to record browser HAR files.<br>- Account Owner / CSM (Incoming CSM): Tells the customer first &amp; confirms fix. Stops spending every biweekly call collecting a backlog of broken pages.</td>
+          <td class="value-cell">- Engineer: Sets up Alert 1 &amp; Alert 2. Stops trying again and again to reproduce tenant bugs manually (8 failed tries in 76 days on REV-5819).<br>- Support Lead: Reviews morning alerts &amp; assigns 1 owner. Stops asking customers to record browser HAR files.<br>- Account Owner / Incoming CSM: Tells the customer first &amp; confirms fix. Stops spending every biweekly call collecting a backlog of broken pages.</td>
         </tr>
         <tr>
           <td class="label-cell">
@@ -1143,7 +1261,7 @@
             <div class="field-title">6. Named Verifier</div>
             <div class="field-hint">Who will say it worked</div>
           </td>
-          <td class="value-cell">Maya (Partnership Marketing Mgr) at Multi-Clinic Group (saw 0 reviews first thing every morning before hospital partner reports) + Incoming CSM (incoming Healthcare CSM). Weekly 1-question check: &#x27;Did your pages open fine this week?&#x27;</td>
+          <td class="value-cell">Maya (Partnership Marketing Mgr) at Multi-Clinic Group (saw 0 reviews first thing every morning before hospital partner reports) + Incoming Healthcare CSM. Weekly 1-question check: &#x27;Did your pages open fine this week?&#x27;</td>
         </tr>
         <tr>
           <td class="label-cell">
@@ -1187,115 +1305,138 @@
           </div>
           <div style="font-size:12.5px;color:#d4d4d8;">
             • All <b>5 alerts at 20s</b> were genuine pain: Listings on Dec 1, 2, 7, 8 + Reviews on Dec 8 (99s)—and replaying Nov logs catches <b>Nov 17 (20 days before Dec 7 ticket)</b>.<br>
-            • Across <i>all</i> customers, Dec 7 alone would fire 214 alerts—which is why Week 1 starts tightly on Multi-Clinic Group (`Watch` cohort) with 1 alert/page/day.
+            • Across <i>all</i> customers, Dec 7 alone would fire 214 alerts—which is why Week 1 starts tightly on Multi-Clinic Group with 1 alert/page/day.
           </div>
         </div>
       </div>
 
-      <div class="banner-strip" style="border-left-color:var(--vib-green);">
+      <!-- NEW: Team 3 Comprehensive Solution Frameworks -->
+      <div class="banner-strip" style="border-left-color:var(--vib-purple);">
         <div>
-          <h2>Every Excellence Suggestion Across All Teams</h2>
-          <p>Concrete, zero-headcount actions across Support, Engineering, QA, CS/Sales, Unused Signals, and our own Actions team.</p>
+          <h2>Team 3 Complete Solution Frameworks (Onboarding, AI-Friendly Docs, Perception &amp; Stability)</h2>
+          <p>Covers every framework from our team teardown: Unified Onboarding Gate, Living AI Docs + Release Gate, "Whose Side Is It On" Diagnostics, and Circuit-Breakers/Bulkheads.</p>
         </div>
       </div>
 
+      <div class="grid-2">
+        <div class="panel-card">
+          <div class="panel-head"><span>Framework 1: Unified Clinic Onboarding &amp; Readiness Gate</span><span class="tag tag-green">ONBOARDING</span></div>
+          <div class="panel-body">
+            <ul class="clean-list">
+              <li><b>Pre-Flight Validator (Before Publish):</b> Standardized clinic intake checks NAP accuracy, specific primary category (<i>Physical Therapy Clinic</i> — prevents GBP suspensions &amp; speeds AI lookups), Apple Maps name rules, and OAuth health with a <b>1-click bulk reconnect</b> for the 421 Google &amp; 470 Facebook profiles.</li>
+              <li><b>Event-Driven Provisioning (<code>LocationCreated</code>):</b> One event triggers GBP/Apple/Yelp sync, auto-maps NativeSync template + verifies Drip enabled (with 7-day <code>dryRun=true</code> shadow diff vs LegacySync), pre-warms AI report in background, and syncs live clinic count to Salesforce (making 45–60d true-ups 1-click).</li>
+              <li><b>Day-1 &amp; Day-7 Exception-Only Watchdog:</b> Checks 4 gates automatically (GBP verified, creds valid, directory parity, &ge;1 request sent)—only failures raise an Action Card.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="panel-card">
+          <div class="panel-head"><span>Framework 2: "Whose Side Is It On?" Setup Health &amp; Perception Debunking</span><span class="tag tag-amber">PERCEPTION</span></div>
+          <div class="panel-body">
+            <ul class="clean-list">
+              <li><b>Plain-English Issue &rarr; Impact &rarr; Whose Side &rarr; Action Cards:</b> Replace cryptic strings (<code>CONN-1784</code> / <code>SETUP-5033</code>) with clear self-serve cards: <i>"421 Google &amp; 470 FB profiles need customer re-auth — Reconnect in bulk"</i> or <i>"X clinics have Send Requests off — Enable &amp; Resend"</i>.</li>
+              <li><b>Analytical Perception Debunking + Instant Workarounds:</b> Give Support, CS, and customers self-servable diagnostic data proving whether a drop/delay is customer setup vs platform bug—paired with <b>instant workarounds</b> while permanent fixes ship.</li>
+              <li><b>Clear Async UI Copy:</b> Replace silent spinners with honest status (<i>"Preparing first-time AI report in background; auto-refreshes monthly"</i>).</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="panel-card">
+          <div class="panel-head"><span>Framework 3: AI-Friendly Living Product Docs &amp; Release Gate</span><span class="tag tag-blue">LIVING DOCS</span></div>
+          <div class="panel-body">
+            <ul class="clean-list">
+              <li><b>AI-Searchable Knowledge Hub (Internal + External):</b> Replace dead static docs with an AI-friendly living product knowledge base covering module SLAs, expected behaviors, and canonical API contracts (like Core Filter <code>[] = All</code>).</li>
+              <li><b>Mandatory Release Gate &amp; Shared Ownership:</b> Every bug fix, new feature, and release note must feed into product docs as part of the release gate—every contributor owns keeping docs current.</li>
+              <li><b>Gong Call Feedback Loop + Cross-Product Workflows:</b> Weigh Gong customer call feedback against docs to spot expectation gaps early, and document end-to-end cross-product workflows + Support impersonation differences (Agency Tools skipping <code>filterDefinitionID</code>).</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="panel-card">
+          <div class="panel-head"><span>Framework 4: Circuit-Breakers, Bulkheads &amp; Cross-Domain Tracing</span><span class="tag tag-purple">STABILITY &amp; SLOs</span></div>
+          <div class="panel-body">
+            <ul class="clean-list">
+              <li><b>Credential Retry Circuit-Breaker:</b> After N consecutive <code>401/403</code> failures on disconnected Google/FB profiles, pause polling &amp; emit <code>CREDENTIAL_ACTION_REQUIRED</code> instead of burning backend threads.</li>
+              <li><b>Interactive-vs-Batch Bulkheads &amp; Progressive UI:</b> Audit all shared Thrift/Mongo pools so batch jobs can never starve live clicks; wrap widgets with <code>.catch()/.finally()</code> timeouts so one JS error (<code>ctrl is not defined</code>) never freezes the whole screen; cache/paginate <code>/api/tenants/{id}</code> &amp; <code>/users</code>.</li>
+              <li><b>End-to-End W3C Trace + Cross-Tenant Clustering:</b> Propagate <code>traceparent</code> into Insights (ending <code>Trace ID: N/A</code>) and auto-cluster identical zero-data/JS/&gt;10s bugs across tenants on Day 1.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- Team-by-Team Tactical Checklist -->
       <div class="grid-3">
         <div class="panel-card">
-          <div class="panel-head"><span>For Multi-Clinic Group This Week (No Code)</span><span class="tag tag-green">NOW</span></div>
+          <div class="panel-head"><span>For This Customer This Week (No Code)</span><span class="tag tag-green">NOW</span></div>
           <div class="panel-body">
             <ul class="clean-list">
               <li>Put <b>one owner's name</b> on every open case in Salesforce.</li>
               <li>Measure load time on their actual account before saying "fixed".</li>
               <li>Send one short note: what broke, what changed, what is still open.</li>
-              <li>Tell them proactively about Dec 8 slowness &amp; the Dec 10 fix (1.2s now!).</li>
-              <li>Ask Alex: <i>"Which bugs did you stop reporting?"</i></li>
-              <li>Re-open/review urgent case <code>CS-10067</code> that auto-closed itself.</li>
+              <li>Share the Dec 10 Listings fix result (down to 1.2s!) proactively.</li>
+              <li>Ask: <i>"Which bugs did you stop reporting?"</i></li>
+              <li>Review urgent case <code>CS-10067</code> that auto-closed itself.</li>
               <li>Hand Incoming CSM the 4 open items: Apple names, NativeSync, Yelp, license true-up.</li>
             </ul>
           </div>
         </div>
 
         <div class="panel-card">
-          <div class="panel-head"><span>Support Suggestions</span><span class="tag tag-blue">SUPPORT</span></div>
+          <div class="panel-head"><span>Support, QA &amp; CS/Sales Checklist</span><span class="tag tag-blue">OPS</span></div>
           <div class="panel-body">
             <ul class="clean-list">
-              <li>Add a <b>"Report this page"</b> button (auto-sends page, user, time &amp; filters—zero browser recordings).</li>
-              <li>On every new bug, check: <i>"Does another customer have this too?"</i></li>
-              <li>If unreproducible in <b>2 tries</b>, enable tenant tracing—stop blind retries (8 tries on REV-5819).</li>
-              <li>Hard-block auto-close on any urgent/escalated case.</li>
-              <li>Include still-open cases when reporting close-time metrics.</li>
-              <li>Treat HAR files as last resort (can hold auth tokens; scrub if ever used).</li>
+              <li><b>Support:</b> Add 1-click <i>"Report this page"</i> button; enable tracing after 2 failed repro tries; block auto-close on urgent cases; count open cases in close-time metrics; treat HAR files as last resort.</li>
+              <li><b>QA:</b> Test fixes with customer's scale &amp; saved filters; test clearing location filter &rarr; leave &rarr; return; <b>Done = live verified + customer told + SFDC updated</b>; finish <code>AI-1275</code>.</li>
+              <li><b>CS &amp; Sales:</b> Reassign open cases before a CSM leaves; keep 10m per sync for small friction; onboard a 3rd user; engage CGO <b>Chief Growth Officer</b>; show <i>"You said &rarr; We fixed"</i> at QBR.</li>
             </ul>
           </div>
         </div>
 
         <div class="panel-card">
-          <div class="panel-head"><span>Engineering Suggestions</span><span class="tag tag-purple">ENG</span></div>
+          <div class="panel-head"><span>Engineering &amp; Our Own Actions Team</span><span class="tag tag-red">CODE</span></div>
           <div class="panel-body">
             <ul class="clean-list">
-              <li><b>Never show 0</b> when data fails to load—show <i>"Could not load, try again"</i>.</li>
-              <li>Standardize one meaning for an empty filter <code>[]</code> across all services.</li>
-              <li>Port the empty-filter fix into shared filter code to cover the <b>38 other files</b>.</li>
-              <li>Add logs to AI page + pre-build AI reports for all 447 clinics (show <i>"Preparing report"</i> for new clinics).</li>
-              <li>Add browser monitoring to Reviews (Actions team merged theirs Dec 14—share playbook!).</li>
-              <li>Assign a developer within <b>1 working day</b> on escalated bugs (AI-895 waited 7d).</li>
-            </ul>
-          </div>
-        </div>
-
-        <div class="panel-card">
-          <div class="panel-head"><span>QA &amp; Release Definition of Done</span><span class="tag tag-amber">QA</span></div>
-          <div class="panel-body">
-            <ul class="clean-list">
-              <li>Verify customer fixes using that customer's scale &amp; saved filter settings (not just a clean test tenant).</li>
-              <li>Add regression case: clear location filter &rarr; leave page &rarr; return.</li>
-              <li><b>"Done" requires 3 things:</b> live load verified, customer told in writing, and Salesforce status updated.</li>
-            </ul>
-          </div>
-        </div>
-
-        <div class="panel-card">
-          <div class="panel-head"><span>Customer Success &amp; Sales</span><span class="tag tag-blue">CS &amp; SALES</span></div>
-          <div class="panel-body">
-            <ul class="clean-list">
-              <li>Reassign every open case by name <i>before</i> a departing CSM's last day.</li>
-              <li>Reserve 10 mins in biweekly calls for small unreported friction.</li>
-              <li>Onboard a 3rd regular user at Multi-Clinic Group to reduce 2-person bottleneck.</li>
-              <li>Engage <b>Chief Growth Officer</b> (CGO who signs the contract, never on recorded calls).</li>
-              <li>Bring a <i>"You told us &rarr; We fixed"</i> scorecard to the next QBR.</li>
-            </ul>
-          </div>
-        </div>
-
-        <div class="panel-card">
-          <div class="panel-head"><span>Unused Signals &amp; Our Actions Team</span><span class="tag tag-red">ACT NOW</span></div>
-          <div class="panel-body">
-            <ul class="clean-list">
-              <li><b>Pendo signals:</b> Map which pages drove the <b>69 rage clicks</b> &amp; <b>2,125 dead clicks</b> (only 4 error clicks = silent bugs!).</li>
-              <li><b>10 moved Jira tickets (Sep 3):</b> Reconcile <code>AI-391..896</code> against Salesforce.</li>
-              <li><b>Review request drops:</b> Alert automatically on LegacySync/NativeSync dips.</li>
-              <li><b>Our Actions Team:</b> Verify &amp; close <code>FILT-4827</code>, test Actions with empty location filter, and cut our ticket service's <b>16% call load</b> on the Listings service!</li>
+              <li><b>Never show 0</b> on failed load—show <i>"Could not load, try again"</i>.</li>
+              <li>Port empty-filter fix into shared filter step covering all <b>38 files</b>.</li>
+              <li>Assign a dev within <b>1 working day</b> on escalated tickets.</li>
+              <li>Share Actions' Dec 14 browser monitoring setup with Reviews.</li>
+              <li><b>Our Actions Team:</b> Verify &amp; close <code>FILT-4827</code>, test Actions with empty location filter, and cut our ticket service's <b>16% call volume</b> on the Listings service!</li>
             </ul>
           </div>
         </div>
       </div>
 
+      <!-- All 6 Open Points -->
       <div class="panel-card">
         <div class="panel-head">
-          <span>Open Questions Still Not Proven &amp; How to Settle Them</span>
+          <span>All 6 Open Points Still Not Proven &amp; How to Settle Them</span>
           <span class="tag tag-amber">OPEN CHECKS</span>
         </div>
         <div class="table-scroll">
           <table class="sys-table">
             <thead><tr><th>Open Point</th><th>How We Settle It</th></tr></thead>
             <tbody>
-              <tr><td>Are Salesforce cases <code>CS-94981</code> and <code>CS-95407</code> still open today?</td><td>Open both cases in Salesforce and check live status.</td></tr>
-              <tr><td>Did anyone tell Multi-Clinic Group about Dec 7–8 slowness and the Dec 10 fix?</td><td>Check directly with Support or Incoming CSM.</td></tr>
-              <tr><td>Did the Sep 3 Jira project move freeze Salesforce status sync?</td><td>Compare all 10 moved <code>AI-*</code> tickets against their linked Salesforce cases.</td></tr>
-              <tr><td>Can Survey pages still show the same 0-count bug?</td><td>Clear the location filter on a Survey report in QA and verify.</td></tr>
-              <tr><td>For Alert 2: how to distinguish a truly empty clinic from a broken 0-load?</td><td>Compare payload/account total review count in logs against a genuinely 0-review page.</td></tr>
+              <tr><td>1. Are Salesforce cases <code>CS-94981</code> and <code>CS-95407</code> still open today?</td><td>Open both cases in Salesforce and check live status.</td></tr>
+              <tr><td>2. Was Multi-Clinic Group told about Dec 7–8 slowness and the Dec 10 fix?</td><td>Ask Support or Incoming CSM directly.</td></tr>
+              <tr><td>3. Are the general 2–3 minute loads gone?</td><td>Logs for Dec 8–15 only showed Listings on Dec 8, while <code>/api/tenants/44701</code> &amp; <code>/users</code> still hit &gt;10s in LB logs—keep watching.</td></tr>
+              <tr><td>4. Did the Sep 3 Jira project move freeze Salesforce status sync?</td><td>Compare all 10 moved <code>AI-*</code> tickets against their linked Salesforce cases.</td></tr>
+              <tr><td>5. Can Survey pages still show the same 0-count bug?</td><td>Clear the location filter on a Survey report in QA and verify.</td></tr>
+              <tr><td>6. For Alert 2: is a small/empty Reviews response always a broken load?</td><td>Open one page with genuinely 0 reviews and compare its log signature against a failed load.</td></tr>
             </tbody>
           </table>
+        </div>
+      </div>
+
+      <!-- Easy Words Glossary -->
+      <div class="panel-card">
+        <div class="panel-head">
+          <span>Easy Words (Plain-English Glossary)</span>
+          <span class="tag tag-cyan" style="background:rgba(0,229,255,0.15);color:var(--vib-cyan);border:1px solid rgba(0,229,255,0.4);">12 TERMS</span>
+        </div>
+        <div class="panel-body">
+          <div class="gloss-grid">
+            <div class='gloss-item'><div class='gloss-term'>Ticket</div><div class='gloss-def'>One problem written down in Jira, with dates and comments.</div></div><div class='gloss-item'><div class='gloss-term'>Jira</div><div class='gloss-def'>Where our engineering teams track their work.</div></div><div class='gloss-item'><div class='gloss-term'>Salesforce</div><div class='gloss-def'>Where we track customer accounts, contracts, and support cases.</div></div><div class='gloss-item'><div class='gloss-term'>Logs</div><div class='gloss-def'>Lines our system writes when someone opens a page: who, when, and how long.</div></div><div class='gloss-item'><div class='gloss-term'>Reviews page</div><div class='gloss-def'>Where the customer reads patient reviews and replies.</div></div><div class='gloss-item'><div class='gloss-term'>Listings page</div><div class='gloss-def'>Where they update a clinic&#x27;s name, address, phone, and hours.</div></div><div class='gloss-item'><div class='gloss-term'>AI page (ALP)</div><div class='gloss-def'>AI Location Presence Insights—shows how clinics appear in AI search answers.</div></div><div class='gloss-item'><div class='gloss-term'>Filter</div><div class='gloss-def'>The box on the page where a user picks locations or dates.</div></div><div class='gloss-item'><div class='gloss-term'>Background job</div><div class='gloss-def'>Work our system runs by itself behind the scenes—no human waiting on screen.</div></div><div class='gloss-item'><div class='gloss-term'>Browser recording (HAR)</div><div class='gloss-def'>A file from Chrome DevTools showing network requests sent and received.</div></div><div class='gloss-item'><div class='gloss-term'>Alert</div><div class='gloss-def'>An automatic message our system sends us when a page is slow or empty.</div></div><div class='gloss-item'><div class='gloss-term'>CSM</div><div class='gloss-def'>Customer Success Manager who looks after the customer relationship.</div></div>
+          </div>
         </div>
       </div>
     </div>
